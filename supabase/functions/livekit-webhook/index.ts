@@ -19,15 +19,15 @@ Deno.serve(async (req) => {
     const rawBody = await req.text();
     const authorization = req.headers.get("Authorization") || "";
     const event = await receiver.receive(rawBody, authorization);
-    const roomName = event.room?.name;
+    const roomName = event.ingressInfo?.roomName || event.room?.name;
     if (!roomName) return new Response("ok", { status: 200, headers: cors });
 
-    if (event.event === "room_started") {
+    if (event.event === "ingress_started") {
       await admin.from("live_streams").update({
         status: "live",
         started_at: new Date().toISOString(),
       }).eq("room_name", roomName).eq("status", "waiting");
-    } else if (event.event === "room_finished") {
+    } else if (event.event === "ingress_ended") {
       await admin.from("live_streams").update({
         status: "ended",
         ended_at: new Date().toISOString(),
