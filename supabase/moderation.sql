@@ -9,6 +9,7 @@ create table if not exists public.admin_users (
 );
 
 alter table public.admin_users enable row level security;
+grant select on public.admin_users to authenticated;
 drop policy if exists "Admins can read own admin record" on public.admin_users;
 create policy "Admins can read own admin record"
   on public.admin_users for select to authenticated
@@ -49,6 +50,7 @@ create index if not exists video_reports_video_id_idx
   on public.video_reports(video_id);
 
 alter table public.video_reports enable row level security;
+grant select, insert, update on public.video_reports to authenticated;
 drop policy if exists "Signed-in users can submit reports" on public.video_reports;
 create policy "Signed-in users can submit reports"
   on public.video_reports for insert to authenticated
