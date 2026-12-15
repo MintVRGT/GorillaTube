@@ -634,7 +634,8 @@ function liveWatch(id){
     var room=new LK.Room({adaptiveStream:true,dynacast:true});activeLiveRoom=room;
     room.on(LK.RoomEvent.TrackSubscribed,function(track){
       var el=track.attach();var stage=$('#liveWatchPlayer');if(!stage)return;
-      if(track.kind===LK.Track.Kind.Video){el.className='live-remote-video';el.playsInline=true;el.autoplay=true;stage.innerHTML='';stage.appendChild(el)}
+      var message=stage.querySelector('.live-player-message');if(message)message.remove();
+      if(track.kind===LK.Track.Kind.Video){el.className='live-remote-video';el.playsInline=true;el.autoplay=true;stage.appendChild(el)}
       else{el.autoplay=true;el.style.display='none';stage.appendChild(el)}
     });
     room.on(LK.RoomEvent.Disconnected,function(){var stage=$('#liveWatchPlayer');if(stage)stage.innerHTML='<div class="live-player-message">The livestream disconnected.</div>'});
