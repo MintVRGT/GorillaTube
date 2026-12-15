@@ -107,7 +107,7 @@ dn:'<svg viewBox="0 0 24 24"><path d="M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05
 function saveSes(s){ses=s;try{s?localStorage.setItem('gt-session',JSON.stringify(s)):localStorage.removeItem('gt-session')}catch(e){}}
 function mkSes(d){return{access_token:d.access_token,refresh_token:d.refresh_token,expires_at:Math.floor(Date.now()/1000)+(d.expires_in||3600),user:{id:d.user.id,email:d.user.email}}}
 function auth(path,body){return fetch(SB+'/auth/v1/'+path,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(body)})
-  .then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error_description||j.msg||j.message||'Something went wrong');return j})})}
+  .then(function(r){return r.text().then(function(t){var j={};try{j=t?JSON.parse(t):{}}catch(e){j={message:t}}if(!r.ok)throw new Error(j.msg||j.message||j.error_description||j.error||'Supabase authentication failed ('+r.status+')');return j})})}
 function fresh(){
   if(!ses||ses.expires_at-60>Date.now()/1000)return Promise.resolve();
   return auth('token?grant_type=refresh_token',{refresh_token:ses.refresh_token}).then(function(d){saveSes(mkSes(d))})
@@ -118,10 +118,10 @@ function api(path,o){o=o||{};
   .then(function(r){return r.text().then(function(t){if(!r.ok)throw new Error(t||r.status);return t?JSON.parse(t):null})})}
 function pub(p){return p?SB+'/storage/v1/object/public/videos/'+p:''}
 function put(path,file,onp){return fresh().then(function(){return new Promise(function(res,rej){
-  var x=new XMLHttpRequest();x.open('POST',SB+'/storage/v1/object/videos/'+path);
-  var h=hdr({'Content-Type':file.type||'application/octet-stream'});for(var k in h)x.setRequestHeader(k,h[k]);
+  var x=new XMLHttpRequest();x.open('POST',SB+'/storage/v1/object/videos/'+path.split('/').map(encodeURIComponent).join('/'));
+  var h=hdr({'Content-Type':file.type||'application/octet-stream','x-upsert':'false'});for(var k in h)x.setRequestHeader(k,h[k]);
   if(onp)x.upload.onprogress=function(e){if(e.lengthComputable)onp(e.loaded/e.total)};
-  x.onload=function(){x.status<300?res():rej(new Error(x.responseText))};
+  x.onload=function(){if(x.status>=200&&x.status<300)res();else{var m=x.responseText||('HTTP '+x.status);try{var j=JSON.parse(m);m=j.message||j.error||j.statusCode||m}catch(e){}rej(new Error(m))}};
   x.onerror=function(){rej(new Error('Network error'))};x.send(file)})})}
 
 // ---------- helpers ----------
@@ -165,8 +165,8 @@ $('#ax').onclick=function(){adlg.close()};
 function doAuth(){var em=$('#em').value.trim(),pw=$('#pw').value;lastEm=em;
   if(!em||pw.length<6)return acct('Enter your email and a password of at least 6 characters.');
   $('#sub').disabled=true;
-  auth(mode==='in'?'token?grant_type=password':'signup',{email:em,password:pw}).then(function(d){
-    if(!d.access_token){mode='in';return acct('Account created. Confirm it from your email, then log in.')}
+  auth(mode==='in'?'token?grant_type=password':'signup',mode==='in'?{email:em,password:pw}:{email:em,password:pw,options:{emailRedirectTo:window.location.origin}}).then(function(d){
+    if(!d.access_token){mode='in';return acct('Account created. Check your email for the confirmation link. After confirming, log in here.')}
     saveSes(mkSes(d));return loadChannel().then(function(){ui();acct();load()})}).catch(function(e){acct(e.message)})}
 function mkChan(){var n=$('#cn2').value.trim();if(n.length<2)return acct('Use at least 2 characters.');
   api('/rest/v1/channels',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify({user_id:ses.user.id,name:n})})
@@ -231,16 +231,18 @@ $('#up').onclick=function(){if(!ses||!mych)return openAcct(ses?'Create a channel
 $('#cx').onclick=function(){dlg.close()};
 $('#go').onclick=async function(){
   var f=$('#f').files[0];if(!f){$('#st').textContent='Choose a video file first.';return}
+  if(!f.type||f.type.indexOf('video/')!==0){$('#st').textContent='Choose a supported video file.';return}
+  if(f.size>50*1024*1024){$('#st').textContent='This file is over the 50 MB upload limit. Increase the Supabase Storage file-size limit before using larger videos.';return}
   var btn=this;btn.disabled=true;
   try{
     $('#st').textContent='Preparing…';var p=await probe(URL.createObjectURL(f));
-    var k=Date.now()+'-'+f.name.replace(/[^a-zA-Z0-9._-]/g,'_'),vp='v/'+k,tp='';
+    var safeName=f.name.replace(/[^a-zA-Z0-9._-]/g,'_').slice(-120)||'video';var stamp=Date.now()+'-'+safeName,vp=ses.user.id+'/v/'+stamp,tp='';
     await put(vp,f,function(x){$('#pb').style.width=Math.round(x*100)+'%';$('#st').textContent='Uploading '+Math.round(x*100)+'%'});
-    if(p.thumb){tp='t/'+k+'.jpg';await put(tp,p.thumb)}
+    if(p.thumb){tp=ses.user.id+'/t/'+stamp+'.jpg';await put(tp,p.thumb)}
     $('#st').textContent='Saving…';
     await api('/rest/v1/videos',{method:'POST',body:JSON.stringify({title:$('#ti').value.trim()||f.name.replace(/\.[^.]+$/,''),
       description:$('#de').value,channel:mych.name,channel_id:mych.id,user_id:ses.user.id,video_path:vp,thumb_path:tp,duration:p.dur||0})});
-    $('#f').value='';$('#ti').value='';$('#de').value='';dlg.close();load();
+    $('#f').value='';$('#ti').value='';$('#de').value='';$('#pb').style.width='100%';$('#st').textContent='Upload complete!';dlg.close();load();
   }catch(e){$('#st').textContent='Upload failed: '+String(e.message).slice(0,160)}
   btn.disabled=false};
 
