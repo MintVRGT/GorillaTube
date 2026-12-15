@@ -227,6 +227,39 @@ body.studio-mode .bar b{background:#ffd400}
  .studio-video-cell{min-width:240px;gap:9px}
 }
 
+
+/* OBS livestreaming */
+.live-studio-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;align-items:start}
+.live-panel{background:#181818;border:1px solid #383838;border-radius:14px;padding:20px;min-width:0}
+.live-panel h2{font-size:19px;margin:0 0 14px}
+.live-panel label{display:block;color:#aaa;font-size:13px;margin:13px 0 5px}
+.live-panel input,.live-panel textarea,.live-panel select{width:100%;min-width:0;border:1px solid #555;border-radius:8px;background:#101010;color:#f1f1f1;padding:11px;font:inherit}
+.live-panel textarea{resize:vertical}
+.live-note{color:#aaa;font-size:13px;line-height:1.5;margin:12px 0 0}
+.live-error{color:#ffbd55}
+.live-mine-list{display:grid;gap:14px}
+.live-stream-card{border:1px solid #444;border-radius:12px;padding:14px;min-width:0}
+.live-stream-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.live-status{display:inline-flex;align-items:center;gap:6px;background:#333;color:#ddd;border-radius:5px;padding:4px 8px;font-size:11px;font-weight:700;letter-spacing:.5px}
+.live-status.is-live{background:#b3261e;color:#fff}
+.live-copy-row{display:flex;gap:7px;min-width:0}
+.live-copy-row input{flex:1;min-width:0}
+.live-copy-row button,.live-actions button{background:#303030;color:#fff;border:1px solid #555;border-radius:8px;padding:8px 11px}
+.live-private{color:#ffcc35;font-size:10px;margin-left:6px}
+.live-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.live-directory-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.live-directory-card{display:grid;grid-template-columns:1fr;gap:10px;color:inherit;text-decoration:none;min-width:0}
+.live-directory-thumb{aspect-ratio:16/9;background:#161616;border-radius:12px;display:grid;place-items:center;font-size:42px;position:relative}
+.live-directory-thumb span{position:absolute;left:9px;top:9px;background:#c62828;color:white;border-radius:4px;padding:3px 7px;font-size:11px;font-weight:700}
+.live-directory-card strong{font-size:16px}
+.live-directory-card p,.live-directory-card small{color:#aaa;margin:5px 0}
+.live-watch{max-width:1100px;margin:0 auto}
+.live-watch-player{width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;display:grid;place-items:center;overflow:hidden;position:relative}
+.live-player-message{color:#ddd;text-align:center;padding:20px}
+.live-remote-video{width:100%;height:100%;object-fit:contain;background:#000}
+.live-watch-info{padding:12px 2px}
+.live-watch-info h1{font-size:22px;margin:10px 0}
+@media(max-width:700px){.studio-content{padding:22px 14px 48px}.live-watch-player{border-radius:0}}
 </style>
 </head>
 <body>
@@ -236,7 +269,7 @@ body.studio-mode .bar b{background:#ffd400}
   <button class="pill main" id="up"><svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>Upload</button>
   <button class="pill" id="acct">Log in</button>
 </header>
-<nav class="site-nav"><a href="/" data-route="/">Home</a><a href="/feed/subscriptions" data-route="/feed/subscriptions">Subscriptions</a><a href="/shorts" data-route="/shorts">Shorts</a><a href="/feed/you" data-route="/feed/you">You</a></nav>
+<nav class="site-nav"><a href="/" data-route="/">Home</a><a href="/live" data-route="/live">Live</a><a href="/feed/subscriptions" data-route="/feed/subscriptions">Subscriptions</a><a href="/shorts" data-route="/shorts">Shorts</a><a href="/feed/you" data-route="/feed/you">You</a></nav>
 <main id="app"></main>
 
 <dialog id="adlg">
@@ -276,6 +309,7 @@ var KEY='sb_publishable_LjaSzBI4x3Qs8tulhSrFlw_nT_XOfRt';
 var $=function(s){return document.querySelector(s)},app=$('#app'),vids=[],query='',ses=null,mych=null,mode='in',lastEm='',isAdmin=false,channelAvatars={};
 try{ses=JSON.parse(localStorage.getItem('gt-session')||'null')}catch(e){}
 
+var activeLiveRoom=null;
 var IC={
 user:'<svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>',
 up:'<svg viewBox="0 0 24 24"><path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/></svg>',
@@ -470,10 +504,11 @@ function subscriptionsPage(){app.classList.remove('short-view');var s=subs(),nam
 function youPage(){app.classList.remove('short-view');var own=vids.filter(function(v){return ses&&v.user_id===ses.user.id});app.innerHTML='<h1>You</h1><div class="row"><a class="pill" href="/feed/subscriptions">Subscriptions</a><a class="pill" href="/studio">Creator Studio</a></div><h2>Your uploads</h2>'+grid(own,'You have not uploaded any videos yet.')}
 function renderRoute(){
  var p=decodeURI(location.pathname||'/').replace(/\/$/,'')||'/';
+ if(activeLiveRoom&&!/^\/live\/[^/]+$/.test(p)){activeLiveRoom.disconnect();activeLiveRoom=null}
  document.body.classList.toggle('studio-mode',p==='/studio'||p.indexOf('/studio/')===0);
  document.querySelectorAll('[data-route]').forEach(function(a){a.classList.toggle('active',a.getAttribute('data-route')===p)});
  app.classList.remove('short-view');
- if(p==='/'){home();return}if(p==='/shorts'){shortFeed();return}
+ if(p==='/'){home();return}if(p==='/live'){liveDirectory();return}var liveMatch=p.match(/^\/live\/([^/]+)$/);if(liveMatch){liveWatch(decodeURIComponent(liveMatch[1]));return}if(p==='/shorts'){shortFeed();return}
  if(p==='/feed/subscriptions'){subscriptionsPage();return}if(p==='/feed/you'){youPage();return}
  if(p==='/studio'||p.indexOf('/studio/')===0){
   document.body.classList.add('studio-mode');
@@ -503,9 +538,9 @@ $('#sf').onsubmit=function(e){e.preventDefault();query=$('#q').value;routeTo('/'
 
 
 function studioPage(section){
-  var names=[['dashboard','Dashboard','▦'],['content','Content','▤'],['analytics','Analytics','▥'],['community','Community','◉'],['subtitles','Subtitles','▤'],['copyright','Copyright','©'],['earn','Earn','＄'],['customization','Customization','⚙'],['audio','Audio library','♫']];
+  var names=[['dashboard','Dashboard','▦'],['content','Content','▤'],['live','Live','●'],['analytics','Analytics','▥'],['community','Community','◉'],['subtitles','Subtitles','▤'],['copyright','Copyright','©'],['earn','Earn','＄'],['customization','Customization','⚙'],['audio','Audio library','♫']];
   var bottom=[['settings','Settings','⚙'],['feedback','Send feedback','↗']];
-  var titleMap={dashboard:'Channel dashboard',content:'Channel content',analytics:'Channel analytics',community:'Community',subtitles:'Subtitles',copyright:'Copyright',earn:'Earn',customization:'Channel customization',audio:'Audio library',settings:'Settings',feedback:'Send feedback'};
+  var titleMap={dashboard:'Channel dashboard',content:'Channel content',live:'Live streaming',analytics:'Channel analytics',community:'Community',subtitles:'Subtitles',copyright:'Copyright',earn:'Earn',customization:'Channel customization',audio:'Audio library',settings:'Settings',feedback:'Send feedback'};
   var title=titleMap[section]||'Channel content';
   function nav(items){return items.map(function(n){return '<a href="/studio/'+n[0]+'" data-studio-route="/studio/'+n[0]+'" class="'+(section===n[0]?'active':'')+'"><span aria-hidden="true">'+n[2]+'</span>'+n[1]+'</a>'}).join('')}
   var tabs=[['videos','Videos'],['shorts','Shorts'],['live','Live'],['posts','Posts'],['playlists','Playlists'],['podcasts','Podcasts'],['promotions','Promotions'],['collaborations','Collaborations'],['ideas','Ideas']];
@@ -526,6 +561,8 @@ function studioPage(section){
       '</tbody></table></div>';
   }else if(section==='dashboard'){
     content='<h1 class="studio-title">Channel dashboard</h1><div class="studio-placeholder"><h2>Welcome to Creator Studio</h2><p>Manage your GorillaTube channel, review your uploads, and keep track of your content.</p><button class="studio-create" id="studioViewContent">View channel content</button></div>';
+  }else if(section==='live'){
+    content='<h1 class="studio-title">Live streaming</h1><p class="studio-description">Broadcast Gorilla Tag, clones, horror games, and fangames using OBS Studio.</p><div class="live-studio-grid"><form id="liveCreateForm" class="live-panel"><h2>Create a livestream</h2><label for="liveTitle">Stream title</label><input id="liveTitle" maxlength="100" required placeholder="What are you playing?"><label for="liveCategory">Category</label><select id="liveCategory"><option>Gorilla Tag</option><option>Gorilla Tag Clones</option><option>Gorilla Tag Horror</option><option>Gorilla Tag Fangames</option><option>Other</option></select><label for="liveDescription">Description</label><textarea id="liveDescription" rows="3" maxlength="2000" placeholder="Tell viewers what this stream is about"></textarea><button class="studio-create" id="liveCreateButton" type="submit">Create stream</button><p class="live-note" id="liveCreateStatus">Creating a stream gives you a private OBS server URL and stream key.</p></form><div class="live-panel"><h2>Your livestreams</h2><div id="liveMineList" class="live-mine-list">Loading your streams…</div></div></div>';
   }else{
     var descriptions={analytics:'See how your channel and videos are performing.',community:'Manage comments and conversations on your channel.',subtitles:'Add and manage subtitles for your videos.',copyright:'Review copyright-related information for your content.',earn:'Explore monetization information for your channel.',customization:'Manage how your channel appears to viewers.',audio:'Browse audio for your videos.',settings:'Manage your channel settings.',feedback:'Send feedback about GorillaTube.'};
     content='<h1 class="studio-title">'+title+'</h1><div class="studio-placeholder"><h2>'+title+'</h2><p>'+esc(descriptions[section]||'Manage this area of your channel.')+'</p><p>This Studio section is ready for its own tools and data. The supplied reference only includes the Channel content page, so this page does not imitate an unseen YouTube screen.</p><button class="studio-create" id="studioViewContent">Back to content</button></div>';
@@ -533,8 +570,75 @@ function studioPage(section){
   app.innerHTML='<div class="studio-shell"><aside class="studio-sidebar"><div class="studio-channel">'+av(mych.name)+'<div><strong>'+esc(mych.name)+'</strong><small>Your channel</small></div></div><nav class="studio-nav">'+nav(names)+'<div class="studio-nav-bottom">'+nav(bottom)+'</div></nav></aside><section class="studio-content">'+content+'</section></div>';
   var up=$('#studioUpload');if(up)up.onclick=function(){if(!dlg.open)$('#up').click()};
   var back=$('#studioViewContent');if(back)back.onclick=function(){routeTo('/studio/content')};
+  if(section==='live')bindLiveStudio();
   var filter=$('#studioFilter');if(filter)filter.addEventListener('input',function(){var q=filter.value.toLowerCase();$('#studioRows').querySelectorAll('tr').forEach(function(tr){tr.hidden=q&&!tr.textContent.toLowerCase().includes(q)})});
   app.querySelectorAll('[data-edit-video]').forEach(function(btn){btn.onclick=function(){openVideoEditor(btn.getAttribute('data-edit-video'))}});
+}
+
+function liveApi(action,data){
+  return (ses?fresh():Promise.resolve()).then(function(){
+    var headers={apikey:KEY,'Content-Type':'application/json'};
+    if(ses)headers.Authorization='Bearer '+ses.access_token;
+    return fetch(SB+'/functions/v1/live-stream',{method:'POST',headers:headers,body:JSON.stringify(Object.assign({action:action},data||{}))});
+  }).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'Livestream request failed ('+r.status+')');return j})});
+}
+function copyLiveValue(value,button){
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(value).then(function(){var old=button.textContent;button.textContent='Copied';setTimeout(function(){button.textContent=old},1200)}).catch(function(){prompt('Copy this value:',value)})}
+  else prompt('Copy this value:',value);
+}
+function renderMyLiveStreams(rows){
+  var box=$('#liveMineList');if(!box)return;
+  if(!rows.length){box.innerHTML='<p class="live-note">You have no active stream setups. Create one to get your OBS connection details.</p>';return}
+  box.innerHTML=rows.map(function(v){
+    var status=v.status==='live'?'LIVE':'WAITING FOR OBS';
+    return '<article class="live-stream-card"><div class="live-stream-heading"><strong>'+esc(v.title)+'</strong><span class="live-status '+(v.status==='live'?'is-live':'')+'">'+status+'</span></div><p class="live-note">'+esc(v.category)+' · '+esc(v.channel_name)+'</p><label>OBS Server</label><div class="live-copy-row"><input readonly value="'+esc(v.ingress_url)+'"><button type="button" data-copy-live="'+esc(v.ingress_url)+'">Copy</button></div><label>OBS Stream Key <span class="live-private">PRIVATE</span></label><div class="live-copy-row"><input readonly type="password" value="'+esc(v.stream_key)+'" id="streamKey_'+esc(v.id)+'"><button type="button" data-reveal-key="'+esc(v.id)+'">Show</button><button type="button" data-copy-live="'+esc(v.stream_key)+'">Copy</button></div><div class="live-actions"><a class="pill" href="/live/'+encodeURIComponent(v.id)+'">Open watch page</a><button class="pill" type="button" data-stop-live="'+esc(v.id)+'">End stream</button></div><p class="live-note">In OBS: Settings → Stream → Service: Custom. Paste the server and key above, then click Start Streaming.</p></article>';
+  }).join('');
+}
+function loadMyLiveStreams(){
+  var box=$('#liveMineList');if(box)box.textContent='Loading your streams…';
+  liveApi('mine').then(function(d){renderMyLiveStreams(d.streams||[])}).catch(function(e){if(box)box.innerHTML='<p class="live-note live-error">Livestream backend is not set up yet: '+esc(e.message)+'</p><p class="live-note">The setup needs the SQL migration, the Supabase Edge Functions, and LiveKit secrets.</p>'});
+}
+function bindLiveStudio(){
+  loadMyLiveStreams();
+  var form=$('#liveCreateForm');if(form)form.onsubmit=function(e){
+    e.preventDefault();var button=$('#liveCreateButton'),status=$('#liveCreateStatus');
+    button.disabled=true;status.textContent='Creating your OBS stream…';
+    liveApi('create',{title:$('#liveTitle').value,description:$('#liveDescription').value,category:$('#liveCategory').value,channelName:mych.name})
+      .then(function(){status.textContent='Stream created. Copy the OBS server and stream key below.';$('#liveTitle').value='';$('#liveDescription').value='';loadMyLiveStreams()})
+      .catch(function(err){status.textContent='Could not create stream: '+err.message})
+      .finally(function(){button.disabled=false});
+  };
+  app.querySelectorAll('[data-copy-live]').forEach(function(b){b.onclick=function(){copyLiveValue(b.getAttribute('data-copy-live'),b)}});
+  app.querySelectorAll('[data-reveal-key]').forEach(function(b){b.onclick=function(){var input=$('#streamKey_'+b.getAttribute('data-reveal-key'));if(input){input.type=input.type==='password'?'text':'password';b.textContent=input.type==='password'?'Show':'Hide'}}});
+  app.querySelectorAll('[data-stop-live]').forEach(function(b){b.onclick=function(){if(!confirm('End this livestream setup? OBS will be disconnected.'))return;b.disabled=true;liveApi('stop',{id:b.getAttribute('data-stop-live')}).then(loadMyLiveStreams).catch(function(e){alert('Could not end stream: '+e.message);b.disabled=false})}});
+}
+function liveDirectory(){
+  if(activeLiveRoom){activeLiveRoom.disconnect();activeLiveRoom=null}
+  app.classList.remove('short-view');app.innerHTML='<h1>Live</h1><p class="s">Live Gorilla Tag, clones, horror games, and fangames.</p><div id="liveDirectoryList" class="live-directory-list">Loading live streams…</div>';
+  liveApi('public').then(function(d){
+    var box=$('#liveDirectoryList');if(!box)return;var rows=d.streams||[];
+    box.innerHTML=rows.length?rows.map(function(v){return '<a class="live-directory-card" href="/live/'+encodeURIComponent(v.id)+'"><div class="live-directory-thumb">▶ <span>LIVE</span></div><div><strong>'+esc(v.title)+'</strong><p>'+esc(v.channel_name)+' · '+esc(v.category)+'</p><small>'+esc((v.description||'').slice(0,140))+'</small></div></a>'}).join(''):'<div class="empty"><h2>No one is live right now</h2><p>Check back later, or start your own stream in Creator Studio.</p><a class="pill main" href="/studio/live">Go live</a></div>';
+  }).catch(function(e){var box=$('#liveDirectoryList');if(box)box.innerHTML='<div class="empty"><h2>Could not load livestreams</h2><p>'+esc(e.message)+'</p></div>'});
+}
+function liveWatch(id){
+  if(activeLiveRoom){activeLiveRoom.disconnect();activeLiveRoom=null}
+  app.classList.remove('short-view');app.innerHTML='<div class="live-watch"><div class="live-watch-player" id="liveWatchPlayer"><div class="live-player-message">Connecting to livestream…</div></div><div class="live-watch-info"><span class="live-status is-live">LIVE</span><h1 id="liveWatchTitle">Loading stream…</h1><p id="liveWatchMeta" class="s"></p><p id="liveWatchDescription"></p></div></div>';
+  liveApi('public').then(function(d){
+    var stream=(d.streams||[]).find(function(x){return String(x.id)===String(id)});
+    if(!stream)throw new Error('This stream is offline or no longer available.');
+    $('#liveWatchTitle').textContent=stream.title;$('#liveWatchMeta').textContent=stream.channel_name+' · '+stream.category;$('#liveWatchDescription').textContent=stream.description||'';
+    return liveApi('token',{id:id});
+  }).then(async function(auth){
+    var LK=await import('https://esm.sh/livekit-client@2');
+    var room=new LK.Room({adaptiveStream:true,dynacast:true});activeLiveRoom=room;
+    room.on(LK.RoomEvent.TrackSubscribed,function(track){
+      var el=track.attach();var stage=$('#liveWatchPlayer');if(!stage)return;
+      if(track.kind===LK.Track.Kind.Video){el.className='live-remote-video';el.playsInline=true;el.autoplay=true;stage.innerHTML='';stage.appendChild(el)}
+      else{el.autoplay=true;el.style.display='none';stage.appendChild(el)}
+    });
+    room.on(LK.RoomEvent.Disconnected,function(){var stage=$('#liveWatchPlayer');if(stage)stage.innerHTML='<div class="live-player-message">The livestream disconnected.</div>'});
+    await room.connect(auth.url,auth.token);
+  }).catch(function(e){var stage=$('#liveWatchPlayer');if(stage)stage.innerHTML='<div class="live-player-message">'+esc(e.message)+'</div>'});
 }
 
 function adminPage(){
