@@ -138,11 +138,11 @@ Deno.serve(async (req) => {
         .select("id,ingress_id").eq("id", id).eq("user_id", user.id).maybeSingle();
       if (error) throw error;
       if (!stream) return json({ error: "Stream not found." }, 404);
-      await ingress.deleteIngress(stream.ingress_id).catch(() => {});
       const { error: updateError } = await admin.from("live_streams")
         .update({ status: "ended", ended_at: new Date().toISOString() })
         .eq("id", id).eq("user_id", user.id);
       if (updateError) throw updateError;
+      await ingress.deleteIngress(stream.ingress_id).catch(() => {});
       return json({ ok: true });
     }
 
