@@ -68,7 +68,8 @@ Deno.serve(async (req) => {
         canPublish: false,
         canPublishData: false,
       });
-      return json({ url: livekitUrl, token: await at.toJwt() });
+      const browserUrl = livekitUrl.replace(/^https:/i, "wss:").replace(/^http:/i, "ws:");
+      return json({ url: browserUrl, token: await at.toJwt() });
     }
 
     const user = await getUser(req);
