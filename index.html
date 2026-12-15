@@ -309,7 +309,8 @@ var KEY='sb_publishable_LjaSzBI4x3Qs8tulhSrFlw_nT_XOfRt';
 var $=function(s){return document.querySelector(s)},app=$('#app'),vids=[],query='',ses=null,mych=null,mode='in',lastEm='',isAdmin=false,channelAvatars={};
 try{ses=JSON.parse(localStorage.getItem('gt-session')||'null')}catch(e){}
 
-var activeLiveRoom=null;\nvar IC={
+var activeLiveRoom=null;
+var IC={
 user:'<svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>',
 up:'<svg viewBox="0 0 24 24"><path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/></svg>',
 dn:'<svg viewBox="0 0 24 24"><path d="M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.59-6.59c.36-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z"/></svg>'};
@@ -511,7 +512,7 @@ function renderRoute(){
  document.body.classList.toggle('studio-mode',p==='/studio'||p.indexOf('/studio/')===0);
  document.querySelectorAll('[data-route]').forEach(function(a){a.classList.toggle('active',a.getAttribute('data-route')===p)});
  app.classList.remove('short-view');
- if(p==='/'){home();return}if(p==='/live'){liveDirectory();return}var liveMatch=p.match(/^\\/live\\/([^/]+)$/);if(liveMatch){liveWatch(decodeURIComponent(liveMatch[1]));return}if(p==='/shorts'){shortFeed();return}
+ if(p==='/'){home();return}if(p==='/live'){liveDirectory();return}var liveMatch=p.match(/^\/live\/([^/]+)$/);if(liveMatch){liveWatch(decodeURIComponent(liveMatch[1]));return}if(p==='/shorts'){shortFeed();return}
  if(p==='/feed/subscriptions'){subscriptionsPage();return}if(p==='/feed/you'){youPage();return}
  if(p==='/studio'||p.indexOf('/studio/')===0){
   document.body.classList.add('studio-mode');
@@ -572,7 +573,8 @@ function studioPage(section){
   }
   app.innerHTML='<div class="studio-shell"><aside class="studio-sidebar"><div class="studio-channel">'+av(mych.name)+'<div><strong>'+esc(mych.name)+'</strong><small>Your channel</small></div></div><nav class="studio-nav">'+nav(names)+'<div class="studio-nav-bottom">'+nav(bottom)+'</div></nav></aside><section class="studio-content">'+content+'</section></div>';
   var up=$('#studioUpload');if(up)up.onclick=function(){if(!dlg.open)$('#up').click()};
-  var back=$('#studioViewContent');if(back)back.onclick=function(){routeTo('/studio/content')};\n  if(section==='live')bindLiveStudio();
+  var back=$('#studioViewContent');if(back)back.onclick=function(){routeTo('/studio/content')};
+  if(section==='live')bindLiveStudio();
   var filter=$('#studioFilter');if(filter)filter.addEventListener('input',function(){var q=filter.value.toLowerCase();$('#studioRows').querySelectorAll('tr').forEach(function(tr){tr.hidden=q&&!tr.textContent.toLowerCase().includes(q)})});
   app.querySelectorAll('[data-edit-video]').forEach(function(btn){btn.onclick=function(){openVideoEditor(btn.getAttribute('data-edit-video'))}});
 }
