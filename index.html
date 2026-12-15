@@ -504,6 +504,7 @@ function subscriptionsPage(){app.classList.remove('short-view');var s=subs(),nam
 function youPage(){app.classList.remove('short-view');var own=vids.filter(function(v){return ses&&v.user_id===ses.user.id});app.innerHTML='<h1>You</h1><div class="row"><a class="pill" href="/feed/subscriptions">Subscriptions</a><a class="pill" href="/studio">Creator Studio</a></div><h2>Your uploads</h2>'+grid(own,'You have not uploaded any videos yet.')}
 function renderRoute(){
  var p=decodeURI(location.pathname||'/').replace(/\/$/,'')||'/';
+ if(activeLiveRoom&&!/^\/live\/[^/]+$/.test(p)){activeLiveRoom.disconnect();activeLiveRoom=null}
  document.body.classList.toggle('studio-mode',p==='/studio'||p.indexOf('/studio/')===0);
  document.querySelectorAll('[data-route]').forEach(function(a){a.classList.toggle('active',a.getAttribute('data-route')===p)});
  app.classList.remove('short-view');
