@@ -64,6 +64,8 @@ header{padding:10px 16px}main{padding:12px 16px 40px}
 .banner{display:flex;align-items:center;gap:16px;padding:16px 0 20px;flex-wrap:wrap}
 .err{color:#ffb300;min-height:18px;margin-top:10px;font-size:13px}
 @media(max-width:560px){header{flex-wrap:wrap}.search{order:3;flex:1 1 100%;max-width:none}}
+.site-nav{display:flex;gap:8px;align-items:center;padding:7px 16px;border-bottom:1px solid var(--bd);overflow-x:auto;position:sticky;top:58px;background:var(--bg);z-index:4}.site-nav a{color:var(--tx);text-decoration:none;padding:8px 13px;border-radius:20px;background:var(--chip);white-space:nowrap;font-family:var(--fn)}.site-nav a.active{background:var(--red);color:var(--btx)}
+.short-player{width:min(100%,430px);aspect-ratio:9/16;margin:0 auto}.short-player video{aspect-ratio:auto;object-fit:contain}
 
 /* GorillaTube yellow YouTube-inspired player */
 :root{--red:#ffd400;--btn:#ffd400;--btx:#161616;--player:#000}
@@ -146,6 +148,7 @@ input,textarea,button{-webkit-tap-highlight-color:transparent;accent-color:#ffd4
   <button class="pill main" id="up"><svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>Upload</button>
   <button class="pill" id="acct">Log in</button>
 </header>
+<nav class="site-nav"><a href="/" data-route="/">Home</a><a href="/feed/subscriptions" data-route="/feed/subscriptions">Subscriptions</a><a href="/shorts" data-route="/shorts">Shorts</a><a href="/feed/you" data-route="/feed/you">You</a></nav>
 <main id="app"></main>
 
 <dialog id="adlg">
@@ -253,7 +256,7 @@ function card(v,side){
   return '<div class="card" data-id="'+v.id+'"><div class="th" style="background-image:url('+pub(v.thumb_path)+')"><span class="dur">'+fmt(v.duration)+'</span></div>'+
   '<div class="meta">'+(side?'':av(v.channel))+'<div><div class="t">'+esc(v.title)+'</div><div class="s">'+chn(v.channel)+'<br>'+num(v.views)+' views &bull; '+ago(v.created_at)+'</div></div></div></div>'}
 function load(){msg('<p>Loading…</p>');
-  return api('/rest/v1/videos?select=*&order=created_at.desc').then(function(a){vids=a;home()})
+  return api('/rest/v1/videos?select=*&order=created_at.desc').then(function(a){vids=a;renderRoute()})
   .catch(function(e){msg('<h2>Could not load videos</h2><p>'+esc(e.message).slice(0,200)+'</p>')})}
 function grid(l,empty){return l.length?'<div class="grid">'+l.map(function(v){return card(v)}).join('')+'</div>':'<div class="empty"><h2>'+empty+'</h2></div>'}
 function home(){var l=vids.filter(function(v){return !query||(v.title+' '+v.channel+' '+(v.description||'')).toLowerCase().indexOf(query.toLowerCase())>-1});
@@ -263,12 +266,13 @@ function chanPage(name){var l=vids.filter(function(v){return v.channel===name}),
     (own?'':'<button class="pill'+(s[name]?'':' main')+'" id="sb">'+(s[name]?'Subscribed':'Subscribe')+'</button>')+'</div>'+grid(l,'No videos yet');
   var sb=$('#sb');if(sb)sb.onclick=function(){if(ses&&mych&&mych.name===name)return;var o=subs();o[name]=!o[name];setSubs(o);chanPage(name)};window.scrollTo(0,0)}
 
-function watch(id){
+function watch(id,isShort){
   app.onclick=null;
+  app.classList.toggle('short-view',!!isShort);
   var v=vids.find(function(x){return x.id===id});if(!v)return home();
   v.views=(v.views||0)+1;api('/rest/v1/videos?id=eq.'+id,{method:'PATCH',body:JSON.stringify({views:v.views})}).catch(function(){});
   var s=subs(),mine=ses&&v.user_id===ses.user.id,selfChannel=!!(ses&&mych&&mych.name===v.channel),others=vids.filter(function(x){return x.id!==id});
-  app.innerHTML='<div class="watch"><div><div class="player" id="player"><video id="playerVideo" src="'+pub(v.video_path)+'" autoplay playsinline></video><div class="player-top"><button class="player-btn" id="settingsBtn" title="Settings">⋮</button></div><div class="player-controls"><div class="player-progress" id="progress"><div class="player-progress-fill" id="progressFill"></div></div><div class="player-control-row"><button class="player-btn" id="playBtn" aria-label="Play or pause">▶</button><button class="player-btn" id="muteBtn" aria-label="Mute">◖</button><span class="player-time" id="playerTime">0:00 / 0:00</span><span class="player-spacer"></span><button class="player-btn" id="fullBtn" title="Full screen">⛶</button></div></div><div class="player-menu" id="playerMenu" hidden><button id="speedBtn">Playback speed <span>Normal ›</span></button><button id="pipBtn">Picture-in-picture</button></div></div>' +
+  app.innerHTML='<div class="watch"><div><div class="player'+(isShort?' short-player':'')+'" id="player"><video id="playerVideo" src="'+pub(v.video_path)+'" autoplay playsinline></video><div class="player-top"><button class="player-btn" id="settingsBtn" title="Settings">⋮</button></div><div class="player-controls"><div class="player-progress" id="progress"><div class="player-progress-fill" id="progressFill"></div></div><div class="player-control-row"><button class="player-btn" id="playBtn" aria-label="Play or pause">▶</button><button class="player-btn" id="muteBtn" aria-label="Mute">◖</button><span class="player-time" id="playerTime">0:00 / 0:00</span><span class="player-spacer"></span><button class="player-btn" id="fullBtn" title="Full screen">⛶</button></div></div><div class="player-menu" id="playerMenu" hidden><button id="speedBtn">Playback speed <span>Normal ›</span></button><button id="pipBtn">Picture-in-picture</button></div></div>' +
     '<h1>'+esc(v.title)+'</h1><div class="row">'+av(v.channel)+'<b>'+chn(v.channel)+'</b>'+
     (selfChannel?'':'<button class="pill'+(s[v.channel]?'':' main')+'" id="sb">'+(s[v.channel]?'Subscribed':'Subscribe')+'</button>')+'<span class="sp"></span>'+
     '<button class="pill" id="lk">'+IC.up+num(v.likes)+'</button><button class="pill" id="dl">'+IC.dn+num(v.dislikes)+'</button><button class="pill report-btn" id="report">Report</button>'+(mine?'<button class="pill" id="rm">Delete</button>':'')+(isAdmin?'<button class="pill" id="adminRemove">Admin remove</button>':'')+'</div>'+
@@ -323,9 +327,27 @@ function watch(id){
   $('#ci').addEventListener('input',function(){$('#commentStatus').textContent='';$('#commentStatus').className=''});
   comments()}
 
-app.addEventListener('click',function(e){var c=e.target.closest('.chl');if(c)return chanPage(c.dataset.ch);var k=e.target.closest('.card');if(k)watch(k.dataset.id)});
-$('#home').onclick=function(){query='';$('#q').value='';home()};
-$('#sf').onsubmit=function(e){e.preventDefault();query=$('#q').value;home()};
+function routeTo(path,replace){if(!path)path='/';if(path.charAt(0)!=='/')path='/'+path;if(replace)history.replaceState({},'',path);else if(location.pathname!==path)history.pushState({},'',path);renderRoute()}
+function shortFeed(){app.classList.remove('short-view');app.innerHTML='<h1>Shorts</h1>'+grid(vids,'No videos yet')}
+function subscriptionsPage(){app.classList.remove('short-view');var s=subs(),names=Object.keys(s).filter(function(n){return s[n]});var list=vids.filter(function(v){return names.indexOf(v.channel)>-1});app.innerHTML='<h1>Subscriptions</h1>'+grid(list,'No videos from your subscriptions yet')}
+function youPage(){app.classList.remove('short-view');var own=vids.filter(function(v){return ses&&v.user_id===ses.user.id});app.innerHTML='<h1>You</h1><div class="row"><a class="pill" href="/feed/subscriptions">Subscriptions</a><a class="pill" href="/studio">Creator Studio</a></div><h2>Your uploads</h2>'+grid(own,'You have not uploaded any videos yet.')}
+function renderRoute(){
+ var p=decodeURI(location.pathname||'/').replace(/\/$/,'')||'/';
+ document.querySelectorAll('[data-route]').forEach(function(a){a.classList.toggle('active',a.getAttribute('data-route')===p)});
+ app.classList.remove('short-view');
+ if(p==='/'){home();return}if(p==='/shorts'){shortFeed();return}
+ if(p==='/feed/subscriptions'){subscriptionsPage();return}if(p==='/feed/you'){youPage();return}
+ if(p==='/studio'){if(isAdmin)adminPage();else msg('<h2>Creator Studio</h2><p class="s">Sign in to manage your channel.</p>');return}
+ var sm=p.match(/^\/(?:short|portrait)\/([^/]+)$/);if(sm){watch(decodeURIComponent(sm[1]),true);return}
+ var vm=p.match(/^\/video\/([^/]+)$/);if(vm){watch(decodeURIComponent(vm[1]),false);return}
+ var cm=p.match(/^\/@(.+)$/);if(cm){chanPage(decodeURIComponent(cm[1]));return}
+ msg('<h2>Page not found</h2><p><a href="/">Return to GorillaTube</a></p>');
+}
+window.addEventListener('popstate',renderRoute);
+app.addEventListener('click',function(e){var c=e.target.closest('.chl');if(c){routeTo('/@'+encodeURIComponent(c.dataset.ch));return}var k=e.target.closest('.card');if(k)routeTo('/video/'+encodeURIComponent(k.dataset.id))});
+document.querySelector('.logo').onclick=function(){query='';$('#q').value='';routeTo('/')};
+document.querySelectorAll('[data-route]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();routeTo(a.getAttribute('data-route'))})});
+$('#sf').onsubmit=function(e){e.preventDefault();query=$('#q').value;routeTo('/')};
 
 
 function adminPage(){
