@@ -402,6 +402,30 @@ body.studio-mode .main-sidebar,body.studio-mode .mobile-bottom-nav{display:none}
 #app .watch{gap:12px}#app .watch .player{border-radius:0;margin:0 -12px;width:calc(100% + 24px)}#app .watch h1{font-size:18px}#app .side .card{gap:8px}
 }
 @media(max-width:380px){.yt-header .logo span{display:none}#app .grid{grid-template-columns:1fr}}
+
+/* Brand correction: retain GorillaTube forest-green surfaces; every button is yellow */
+:root{--yt-bg:#053f02;--yt-panel:#0a5506;--yt-hover:#176b15;--yt-text:#f3ffe9;--yt-muted:#b7d9ae;--yt-line:#28751f;--yt-green:#176b35;--yt-yellow:#ffd400}
+html,body{background:#053f02!important;color:#f3ffe9}
+body>main#app{background:#053f02!important}
+.yt-header{background:#053f02!important;border-bottom-color:#1b6e15!important}
+.main-sidebar{background:#053f02!important}
+.side-nav a:hover,.side-nav a.active{background:#0a5506!important}
+.side-nav a span,.side-nav a.active span{color:#ffd400}
+#app .th{background-color:#0a5506}
+#app .desc{background:#0a5506;color:#f3ffe9}
+#app .s{color:#b7d9ae}
+body.studio-mode>main#app,body.studio-mode .yt-header,.studio-shell,.studio-sidebar{background:#053f02!important}
+.studio-sidebar{border-right-color:#28751f!important}
+.studio-nav a:hover,.studio-nav a.active{background:#0a5506!important}
+.mobile-bottom-nav{background:#053f02!important;border-top-color:#28751f!important}
+.yt-header .search input{background:#0a5506!important;border-color:#28751f!important;color:#f3ffe9!important}
+.yt-header .search button{background:#ffd400!important;border-color:#ffd400!important;color:#053f02!important}
+button,.pill,.create-action,.profile-action,.menu-toggle,.player button,.studio-shell button,dialog button{background:#ffd400!important;color:#053f02!important;border-color:#ffd400!important}
+button svg,.pill svg,.player button svg,.studio-shell button svg{fill:currentColor;stroke:currentColor}
+button:hover,.pill:hover,.create-action:hover,.profile-action:hover,.player button:hover,dialog button:hover{background:#ffe34d!important;color:#053f02!important;filter:brightness(1.02)}
+button:disabled,.pill:disabled{background:#b89b00!important;color:#34402b!important;opacity:.75}
+button:focus-visible,.pill:focus-visible{outline:2px solid #fff!important;outline-offset:2px}
+.mobile-bottom-nav a{color:#f3ffe9}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 </head>
