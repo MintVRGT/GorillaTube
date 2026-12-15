@@ -412,7 +412,11 @@ body>main#app{margin-left:0!important;padding:16px 12px 86px;min-height:calc(100
 #app .meta .av{width:30px;height:30px;font-size:12px}#app .t{font-size:13px}#app .s{font-size:11px}
 .mobile-bottom-nav{display:flex!important;position:fixed;z-index:35;left:0;right:0;bottom:0;height:62px;padding-bottom:env(safe-area-inset-bottom,0px);background:#0f0f0f;border-top:1px solid #303030;justify-content:space-around;align-items:center}
 .mobile-bottom-nav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#ddd;text-decoration:none;font-size:10px}
-.mobile-bottom-nav a span{font-size:21px;line-height:1.2}.mobile-bottom-nav a.active span{color:#ffd400}
+.mobile-bottom-nav a .nav-icon{height:25px;display:flex;align-items:center;justify-content:center}
+.mobile-bottom-nav a .nav-icon svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mobile-bottom-nav a .nav-label{font-size:10px;line-height:1.2}
+.mobile-bottom-nav a.active .nav-icon svg{stroke:#ffd400}
+.mobile-bottom-nav a.active .nav-label{color:#ffd400}
 #app .watch{grid-template-columns:1fr!important;gap:12px}
 #app .watch .player{border-radius:0;margin:0 -12px;width:calc(100% + 24px)}
 #app .watch h1{font-size:18px}#app .side .card{gap:8px}
@@ -492,7 +496,7 @@ button{border-radius:5px}
 </head>
 <body>
 <header class="yt-header">
-  <div class="header-left"><button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button><div class="logo" id="home"><i></i><span>GorillaTube</span></div></div>
+  <div class="header-left"><button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button><div class="logo" id="home"><span>GorillaTube</span></div></div>
   <form class="search" id="sf"><input id="q" placeholder="Search" autocomplete="off" aria-label="Search"><button aria-label="Search"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></button></form>
   <div class="header-actions"><a class="disclaimer-action" href="/disclaimer" data-route="/disclaimer">Disclaimer</a><button class="create-action" id="up"><span>＋</span> Create</button><button class="profile-action" id="acct" aria-label="Account">Log in</button></div>
 </header>
@@ -501,7 +505,12 @@ button{border-radius:5px}
   <div class="side-divider"></div><h3>You</h3><a href="/feed/you" data-route="/feed/you"><span>◉</span>Your channel</a><a href="/feed/you" data-route="/feed/you"><span>◷</span>History</a><a href="/studio/content" data-route="/studio/content"><span>▧</span>Your videos</a>
   <div class="side-divider"></div><h3>Explore</h3><a href="/live" data-route="/live"><span>●</span>Live</a><a href="/disclaimer" data-route="/disclaimer"><span>ⓘ</span>Disclaimer</a>
 </nav></aside>
-<nav class="mobile-bottom-nav"><a href="/" data-route="/"><span>⌂</span>Home</a><a href="/shorts" data-route="/shorts"><span>▣</span>Shorts</a><a href="/feed/subscriptions" data-route="/feed/subscriptions"><span>▤</span>Subscriptions</a><a href="/feed/you" data-route="/feed/you"><span>◉</span>You</a></nav>
+<nav class="mobile-bottom-nav">
+  <a href="/" data-route="/" aria-label="Home"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span><span class="nav-label">Home</span></a>
+  <a href="/shorts" data-route="/shorts" aria-label="Shorts"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15.5 3-7 4 7 4 5-2.9a2.4 2.4 0 0 0 0-4.2zM8.5 13l-5 2.9a2.4 2.4 0 0 0 0 4.2l5 2.9 7-4zM5 3l14 18M19 3 5 21"/></svg></span><span class="nav-label">Shorts</span></a>
+  <a href="/feed/subscriptions" data-route="/feed/subscriptions" aria-label="Subscriptions"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM8 9h8M8 13h8M8 17h5"/></svg></span><span class="nav-label">Subscriptions</span></a>
+  <a href="/feed/you" data-route="/feed/you" aria-label="You"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0z"/></svg></span><span class="nav-label">You</span></a>
+</nav>
 <nav class="site-nav"><a href="/" data-route="/">Home</a><a href="/live" data-route="/live">Live</a><a href="/feed/subscriptions" data-route="/feed/subscriptions">Subscriptions</a><a href="/shorts" data-route="/shorts">Shorts</a><a href="/feed/you" data-route="/feed/you">You</a><a href="/disclaimer" data-route="/disclaimer">Disclaimer</a></nav>
 <main id="app"></main>\n<footer class="site-footer"><a href="/disclaimer" data-route="/disclaimer">Disclaimer</a><span>GorillaTube · Independent fan project</span></footer>
 
