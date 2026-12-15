@@ -260,7 +260,71 @@ body.studio-mode .bar b{background:#ffd400}
 .live-watch-info{padding:12px 2px}
 .live-watch-info h1{font-size:22px;margin:10px 0}
 @media(max-width:700px){.studio-content{padding:22px 14px 48px}.live-watch-player{border-radius:0}}
+
+/* Creator Studio: YouTube Studio-inspired light theme with optional dark mode */
+.studio-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:38px;margin:0 0 22px}
+.studio-brand{font:700 13px/1 'Silkscreen','Utopium',monospace;letter-spacing:-.5px;color:inherit}
+.studio-brand small{font:700 9px/1 Roboto,Arial,sans-serif;letter-spacing:1.5px;margin-left:6px;opacity:.62}
+.studio-theme-toggle{border:1px solid #c9c9c9;border-radius:20px;background:transparent;color:inherit;padding:8px 13px;font:500 13px Roboto,Arial,sans-serif;cursor:pointer}
+.studio-theme-toggle:hover{background:#8882}
+.studio-title{font-family:'Utopium','Silkscreen',Roboto,Arial,sans-serif}
+.studio-nav a,.studio-table,.studio-description,.studio-panel,.live-panel{font-family:Roboto,Arial,sans-serif}
+body.studio-mode:not(.studio-dark) .studio-shell{background:#fff;color:#0f0f0f}
+body.studio-mode:not(.studio-dark) .studio-sidebar{background:#fff;border-right-color:#e5e5e5}
+body.studio-mode:not(.studio-dark) .studio-channel{border-bottom-color:#e5e5e5}
+body.studio-mode:not(.studio-dark) .studio-channel strong{color:#0f0f0f}
+body.studio-mode:not(.studio-dark) .studio-channel small{color:#606060}
+body.studio-mode:not(.studio-dark) .studio-nav a{color:#0f0f0f}
+body.studio-mode:not(.studio-dark) .studio-nav a:hover{background:#f2f2f2}
+body.studio-mode:not(.studio-dark) .studio-nav a.active{background:#e5e5e5}
+body.studio-mode:not(.studio-dark) .studio-nav-bottom{border-top-color:#e5e5e5}
+body.studio-mode:not(.studio-dark) .studio-content{background:#fff;color:#0f0f0f}
+body.studio-mode:not(.studio-dark) .studio-title{color:#0f0f0f}
+body.studio-mode:not(.studio-dark) .studio-description{color:#606060}
+body.studio-mode:not(.studio-dark) .studio-tabs{border-bottom-color:#e5e5e5}
+body.studio-mode:not(.studio-dark) .studio-tabs a{color:#606060}
+body.studio-mode:not(.studio-dark) .studio-tabs a:hover,
+body.studio-mode:not(.studio-dark) .studio-tabs a.active{color:#0f0f0f}
+body.studio-mode:not(.studio-dark) .studio-tabs a.active{border-bottom-color:#ffd400}
+body.studio-mode:not(.studio-dark) .studio-filter-row{border-bottom-color:#e5e5e5}
+body.studio-mode:not(.studio-dark) .studio-filter{color:#606060}
+body.studio-mode:not(.studio-dark) .studio-filter input{color:#0f0f0f;border-bottom-color:#c7c7c7}
+body.studio-mode:not(.studio-dark) .studio-filter input::placeholder{color:#777}
+body.studio-mode:not(.studio-dark) .studio-filter input:focus{border-color:#b99a00}
+body.studio-mode:not(.studio-dark) .studio-filter-row button{color:#333}
+body.studio-mode:not(.studio-dark) .studio-filter-row button:hover{background:#f1f1f1}
+body.studio-mode:not(.studio-dark) .studio-table th{color:#606060;border-bottom-color:#e5e5e5}
+body.studio-mode:not(.studio-dark) .studio-table td{color:#333;border-bottom-color:#eee}
+body.studio-mode:not(.studio-dark) .studio-table tr:hover td{background:#fafafa}
+body.studio-mode:not(.studio-dark) .studio-video-title{color:#0f0f0f}
+body.studio-mode:not(.studio-dark) .studio-video-sub,
+body.studio-mode:not(.studio-dark) .studio-muted{color:#606060}
+body.studio-mode:not(.studio-dark) .studio-empty{color:#606060}
+body.studio-mode:not(.studio-dark) .studio-empty strong{color:#222}
+body.studio-mode:not(.studio-dark) .studio-placeholder{border-color:#e5e5e5;color:#606060}
+body.studio-mode:not(.studio-dark) .studio-placeholder h2{color:#222}
+body.studio-mode:not(.studio-dark) .studio-create{background:#ffd400;color:#171717}
+body.studio-mode:not(.studio-dark) .studio-theme-toggle{border-color:#c9c9c9}
+body.studio-mode:not(.studio-dark) dialog{background:#fff;color:#0f0f0f;border:1px solid #ddd}
+body.studio-mode:not(.studio-dark) dialog label{color:#444}
+body.studio-mode:not(.studio-dark) dialog input,
+body.studio-mode:not(.studio-dark) dialog textarea,
+body.studio-mode:not(.studio-dark) #editDlg select{background:#fff;color:#111;border-color:#ccc}
+body.studio-mode:not(.studio-dark) .live-panel{background:#fff;color:#111;border-color:#ddd}
+body.studio-mode:not(.studio-dark) .live-panel label{color:#555}
+body.studio-mode:not(.studio-dark) .live-panel input,
+body.studio-mode:not(.studio-dark) .live-panel textarea,
+body.studio-mode:not(.studio-dark) .live-panel select{background:#fff;color:#111;border-color:#ccc}
+body.studio-mode:not(.studio-dark) .live-note{color:#666}
+body.studio-mode:not(.studio-dark) .live-stream-card{border-color:#ddd}
+body.studio-mode:not(.studio-dark) .live-copy-row button,
+body.studio-mode:not(.studio-dark) .live-actions button{background:#f4f4f4;color:#111;border-color:#ccc}
+body.studio-mode.studio-dark .studio-shell{background:#101010;color:#f1f1f1}
+body.studio-mode.studio-dark .studio-toolbar{color:#f1f1f1}
+body.studio-mode.studio-dark .studio-theme-toggle{border-color:#555;color:#f1f1f1}
+
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 </head>
 <body>
 <header>
@@ -550,6 +614,7 @@ function studioPage(section){
   var own=vids.filter(function(v){return v.user_id===ses.user.id});
   var rows=tab==='videos'?own:[];
   document.body.classList.add('studio-mode');
+  try{document.body.classList.toggle('studio-dark',localStorage.getItem('gt-studio-theme')==='dark')}catch(e){document.body.classList.remove('studio-dark')}
   app.classList.remove('short-view');
   var content='';
   if(isContent){
@@ -568,7 +633,8 @@ function studioPage(section){
     var descriptions={analytics:'See how your channel and videos are performing.',community:'Manage comments and conversations on your channel.',subtitles:'Add and manage subtitles for your videos.',copyright:'Review copyright-related information for your content.',earn:'Explore monetization information for your channel.',customization:'Manage how your channel appears to viewers.',audio:'Browse audio for your videos.',settings:'Manage your channel settings.',feedback:'Send feedback about GorillaTube.'};
     content='<h1 class="studio-title">'+title+'</h1><div class="studio-placeholder"><h2>'+title+'</h2><p>'+esc(descriptions[section]||'Manage this area of your channel.')+'</p><p>This Studio section is ready for its own tools and data. The supplied reference only includes the Channel content page, so this page does not imitate an unseen YouTube screen.</p><button class="studio-create" id="studioViewContent">Back to content</button></div>';
   }
-  app.innerHTML='<div class="studio-shell"><aside class="studio-sidebar"><div class="studio-channel">'+av(mych.name)+'<div><strong>'+esc(mych.name)+'</strong><small>Your channel</small></div></div><nav class="studio-nav">'+nav(names)+'<div class="studio-nav-bottom">'+nav(bottom)+'</div></nav></aside><section class="studio-content">'+content+'</section></div>';
+  app.innerHTML='<div class="studio-shell"><aside class="studio-sidebar"><div class="studio-channel">'+av(mych.name)+'<div><strong>'+esc(mych.name)+'</strong><small>Your channel</small></div></div><nav class="studio-nav">'+nav(names)+'<div class="studio-nav-bottom">'+nav(bottom)+'</div></nav></aside><section class="studio-content"><div class="studio-toolbar"><span class="studio-brand">GORILLATUBE <small>STUDIO</small></span><button type="button" class="studio-theme-toggle" id="studioThemeToggle" aria-label="Switch Studio theme">'+(document.body.classList.contains('studio-dark')?'☀ Light mode':'◐ Dark mode')+'</button></div>'+content+'</section></div>';
+  var themeButton=$('#studioThemeToggle');if(themeButton)themeButton.onclick=function(){var dark=!document.body.classList.contains('studio-dark');document.body.classList.toggle('studio-dark',dark);try{localStorage.setItem('gt-studio-theme',dark?'dark':'light')}catch(e){}themeButton.textContent=dark?'☀ Light mode':'◐ Dark mode';themeButton.setAttribute('aria-label',dark?'Switch Studio to light mode':'Switch Studio to dark mode')};
   var up=$('#studioUpload');if(up)up.onclick=function(){if(!dlg.open)$('#up').click()};
   var back=$('#studioViewContent');if(back)back.onclick=function(){routeTo('/studio/content')};
   if(section==='live')bindLiveStudio();
