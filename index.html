@@ -170,7 +170,7 @@ function setSubs(o){try{localStorage.setItem('mt-subs',JSON.stringify(o))}catch(
 function msg(h){app.innerHTML='<div class="empty">'+h+'</div>'}
 
 // ---------- account ----------
-function ui(){$('#acct').innerHTML=IC.user+esc(ses?(mych?mych.name:'Set up channel'):'Log in')}
+function ui(){$('#acct').innerHTML=ses?IC.user+esc(mych?mych.name:'Set up channel'):'<span style="width:24px;height:24px;display:inline-block;vertical-align:middle;border-radius:50%;overflow:hidden">${avatarUri}</span> Log in'}
 function loadChannel(){if(!ses){mych=null;isAdmin=false;return Promise.resolve()}
   return Promise.all([api('/rest/v1/channels?select=*&user_id=eq.'+ses.user.id).then(function(a){mych=a[0]||null}),api('/rest/v1/admin_users?select=role&user_id=eq.'+ses.user.id).then(function(a){isAdmin=!!(a&&a.length)}).catch(function(){isAdmin=false})])}
 var adlg=$('#adlg');
@@ -182,7 +182,7 @@ function acct(m){var h;
     '<div class="row" style="justify-content:flex-end;margin-top:12px"><button class="pill main" id="sub">'+(mode==='in'?'Log in':'Create account')+'</button></div>'}
   else if(!mych){
     h='<h2 style="margin:0 0 8px">Create your channel</h2><p class="s">Pick a name people will see on your videos and comments.</p><label>Channel name</label><input id="cn2" maxlength="30">'+
-    '<div class="row" style="justify-content:flex-end;margin-top:12px"><button class="pill main" id="mk">Create channel</button></div>'}
+    '<div class="row" style="justify-content:flex-end;margin-top:12px">'+(isAdmin?'<button class="pill" id="admin">Admin</button>':'')+'<button class="pill main" id="mk">Create channel</button></div>'}
   else{
     h='<h2 style="margin:0 0 8px">Your account</h2><div class="row">'+av(mych.name)+'<b>'+esc(mych.name)+'</b></div><p class="s">'+esc(ses.user.email)+'</p>'+
     '<div class="row"><button class="pill main" id="vc">View channel</button>'+(isAdmin?'<button class="pill" id="admin">Admin</button>':'')+'<button class="pill" id="lo">Log out</button></div>'}
@@ -229,7 +229,7 @@ function watch(id){
     '<button class="pill'+(s[v.channel]?'':' main')+'" id="sb">'+(s[v.channel]?'Subscribed':'Subscribe')+'</button><span class="sp"></span>'+
     '<button class="pill" id="lk">'+IC.up+num(v.likes)+'</button><button class="pill" id="dl">'+IC.dn+num(v.dislikes)+'</button>'+(mine?'<button class="pill" id="rm">Delete</button>':'')+'</div>'+
     '<div class="desc"><b>'+num(v.views)+' views &nbsp; '+ago(v.created_at)+'</b>'+(v.description?'\n'+esc(v.description):'')+'</div>'+
-    '<h3 id="cn">Comments</h3><div class="cmin">'+av(mych?mych.name:'?')+'<input id="ci" placeholder="'+(mych?'Add a comment…':'Log in to comment')+'"'+(mych?'':' readonly')+'><button class="pill main" id="cs">Comment</button></div>'+
+    '<h3 id="cn">Comments</h3><div class="cmin">'+av(mych?mych.name:null)+'<input id="ci" placeholder="'+(mych?'Add a comment…':'Log in to comment')+'"'+(mych?'':' readonly')+'><button class="pill main" id="cs">Comment</button></div>'+
     '<div id="cl"></div></div><div class="side">'+others.map(function(x){return card(x,1)}).join('')+'</div></div>';
   window.scrollTo(0,0);
   (function setupPlayer(){
