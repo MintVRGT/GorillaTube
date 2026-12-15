@@ -344,7 +344,7 @@ function renderRoute(){
  msg('<h2>Page not found</h2><p><a href="/">Return to GorillaTube</a></p>');
 }
 window.addEventListener('popstate',renderRoute);
-app.addEventListener('click',function(e){var c=e.target.closest('.chl');if(c){routeTo('/@'+encodeURIComponent(c.dataset.ch));return}var k=e.target.closest('.card');if(k)routeTo('/video/'+encodeURIComponent(k.dataset.id))});
+app.addEventListener('click',function(e){var c=e.target.closest('.chl');if(c){routeTo('/@'+encodeURIComponent(c.dataset.ch));return}var k=e.target.closest('.card');if(k)routeTo((location.pathname==='/shorts'?'/short/':'/video/')+encodeURIComponent(k.dataset.id))});
 document.querySelector('.logo').onclick=function(){query='';$('#q').value='';routeTo('/')};
 document.querySelectorAll('[data-route]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();routeTo(a.getAttribute('data-route'))})});
 $('#sf').onsubmit=function(e){e.preventDefault();query=$('#q').value;routeTo('/')};
