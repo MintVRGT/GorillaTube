@@ -172,6 +172,8 @@ body.studio-mode dialog{background:#202020;color:#f1f1f1;border:1px solid #444;b
 body.studio-mode dialog label{color:#aaa}
 body.studio-mode dialog input,body.studio-mode dialog textarea{background:#181818;color:#fff;border-color:#555}
 body.studio-mode .bar{background:#444}
+body.studio-mode .studio-table td:last-child{white-space:nowrap}
+#editDlg select{width:100%;padding:9px;background:#181818;color:#fff;border:1px solid #555;border-radius:8px}
 body.studio-mode .bar b{background:#ffd400}
 .studio-create{background:#ffd400;color:#171717;border-radius:22px;padding:10px 17px;font-weight:600;border:0}
 .studio-tabs{display:flex;gap:26px;align-items:center;border-bottom:1px solid #303030;overflow-x:auto;white-space:nowrap;margin:0 0 20px}
@@ -247,12 +249,26 @@ body.studio-mode .bar b{background:#ffd400}
   <label>Video file</label><input type="file" id="f" accept="video/*">
   <label>Title</label><input id="ti" placeholder="Leave blank to use the file name">
   <label>Description</label><textarea id="de" rows="3"></textarea>
+  <label>Custom thumbnail (optional)</label><input type="file" id="thumbFile" accept="image/*">
+  <div class="s">If you leave this blank, GorillaTube will generate a thumbnail from the video.</div>
   <div class="bar"><b id="pb"></b></div>
   <div class="s" id="st" style="margin-top:6px"></div>
   <div class="row" style="justify-content:flex-end;margin-top:12px">
     <button class="pill" id="cx">Cancel</button><button class="pill main" id="go">Upload</button>
   </div>
 </dialog>
+
+<dialog id="editDlg">
+  <h2 style="margin:0">Edit video</h2>
+  <p class="s" id="editStatus">Update your video's details.</p>
+  <label>Title</label><input id="editTitle" maxlength="120">
+  <label>Description</label><textarea id="editDescription" rows="4"></textarea>
+  <label>Visibility</label><select id="editVisibility"><option value="public">Public</option><option value="unlisted">Unlisted</option><option value="private">Private</option></select>
+  <label>Thumbnail</label><input type="file" id="editThumbnail" accept="image/*">
+  <div class="s">Choose an image to replace the current thumbnail. Leave blank to keep it.</div>
+  <div class="row" style="justify-content:flex-end;margin-top:14px"><button class="pill" id="editCancel">Cancel</button><button class="pill main" id="editSave">Save changes</button></div>
+</dialog>
+
 
 <script>
 (function(){
@@ -506,8 +522,8 @@ function studioPage(section){
       '<div class="studio-tabs">'+tabs.map(function(t){return '<a href="/studio/content?tab='+t[0]+'" data-studio-tab="'+t[0]+'" class="'+(tab===t[0]?'active':'')+'">'+t[1]+'</a>'}).join('')+'</div>'+
       '<p class="studio-description">'+(tab==='videos'?'All videos uploaded to your channel':tab==='shorts'?'Short videos uploaded to your channel':'Manage '+tab+' on your channel')+'</p>'+
       '<div class="studio-filter-row"><label class="studio-filter">⌕ <input id="studioFilter" placeholder="Filter" autocomplete="off"></label><button type="button" id="studioFilterButton">Filter</button></div>'+
-      '<div class="studio-table-wrap"><table class="studio-table"><thead><tr><th>Video</th><th>Visibility</th><th>Restrictions</th><th>Date</th><th>Views</th><th>Comments</th><th>Likes (vs. dislikes)</th></tr></thead><tbody id="studioRows">'+
-      (rows.length?rows.map(function(v){var desc=(v.description||'').slice(0,90);return '<tr><td><div class="studio-video-cell"><div class="studio-thumb" style="background-image:url(&quot;'+pub(v.thumb_path)+'&quot;)"></div><div><div class="studio-video-title">'+esc(v.title)+'</div><div class="studio-video-sub">'+esc(desc)+'</div></div></div></td><td>'+(esc(v.visibility||'—'))+'</td><td class="studio-muted">—</td><td>'+esc(v.created_at?new Date(v.created_at).toLocaleDateString():'—')+'</td><td>'+num(v.views)+'</td><td>'+num(v.comment_count||0)+'</td><td>'+num(v.likes)+'</td></tr>'}).join(''):'<tr><td colspan="7"><div class="studio-empty"><strong>'+(tab==='videos'?'No videos yet':'Nothing here yet')+'</strong>'+(tab==='videos'?'Upload a video to get started.':'Your '+esc(tab)+' will show up here when you add them.')+'</div></td></tr>')+
+      '<div class="studio-table-wrap"><table class="studio-table"><thead><tr><th>Video</th><th>Visibility</th><th>Restrictions</th><th>Date</th><th>Views</th><th>Comments</th><th>Likes (vs. dislikes)</th><th>Actions</th></tr></thead><tbody id="studioRows">'+
+      (rows.length?rows.map(function(v){var desc=(v.description||'').slice(0,90);return '<tr><td><div class="studio-video-cell"><div class="studio-thumb" style="background-image:url(&quot;'+(v.thumb_path?pub(v.thumb_path):'')+'&quot;)"></div><div><div class="studio-video-title">'+esc(v.title)+'</div><div class="studio-video-sub">'+esc(desc)+'</div></div></div></td><td>'+(esc(v.visibility||'public'))+'</td><td class="studio-muted">—</td><td>'+esc(v.created_at?new Date(v.created_at).toLocaleDateString():'—')+'</td><td>'+num(v.views)+'</td><td>'+num(v.comment_count||0)+'</td><td>'+num(v.likes)+'</td><td><button class="pill" type="button" data-edit-video="'+esc(v.id)+'">Edit</button></td></tr>'}).join(''):'<tr><td colspan="7"><div class="studio-empty"><strong>'+(tab==='videos'?'No videos yet':'Nothing here yet')+'</strong>'+(tab==='videos'?'Upload a video to get started.':'Your '+esc(tab)+' will show up here when you add them.')+'</div></td></tr>')+
       '</tbody></table></div>';
   }else if(section==='dashboard'){
     content='<h1 class="studio-title">Channel dashboard</h1><div class="studio-placeholder"><h2>Welcome to Creator Studio</h2><p>Manage your GorillaTube channel, review your uploads, and keep track of your content.</p><button class="studio-create" id="studioViewContent">View channel content</button></div>';
@@ -519,6 +535,7 @@ function studioPage(section){
   var up=$('#studioUpload');if(up)up.onclick=function(){if(!dlg.open)$('#up').click()};
   var back=$('#studioViewContent');if(back)back.onclick=function(){routeTo('/studio/content')};
   var filter=$('#studioFilter');if(filter)filter.addEventListener('input',function(){var q=filter.value.toLowerCase();$('#studioRows').querySelectorAll('tr').forEach(function(tr){tr.hidden=q&&!tr.textContent.toLowerCase().includes(q)})});
+  app.querySelectorAll('[data-edit-video]').forEach(function(btn){btn.onclick=function(){openVideoEditor(btn.getAttribute('data-edit-video'))}});
 }
 
 function adminPage(){
@@ -539,6 +556,44 @@ function probe(u){return new Promise(function(res){
   el.onseeked=function(){var c=document.createElement('canvas');c.width=480;c.height=270;
     try{c.getContext('2d').drawImage(el,0,0,480,270);c.toBlob(function(b){fin({dur:el.duration,thumb:b})},'image/jpeg',.75)}catch(e){fin({dur:el.duration})}};
   el.onerror=function(){fin({dur:0})};setTimeout(function(){fin({dur:el.duration||0})},8000);el.src=u})}
+
+var editDlg=$('#editDlg'),editingVideo=null;
+function openVideoEditor(id){
+  var v=vids.find(function(x){return String(x.id)===String(id)});
+  if(!v)return;
+  editingVideo=v;
+  $('#editTitle').value=v.title||'';
+  $('#editDescription').value=v.description||'';
+  $('#editVisibility').value=v.visibility||'public';
+  $('#editThumbnail').value='';
+  $('#editStatus').textContent='Editing: '+(v.title||'Untitled video');
+  editDlg.showModal();
+}
+$('#editCancel').onclick=function(){editDlg.close();editingVideo=null};
+$('#editSave').onclick=async function(){
+  if(!editingVideo)return;
+  var btn=this;btn.disabled=true;
+  try{
+    var patch={title:$('#editTitle').value.trim(),description:$('#editDescription').value,visibility:$('#editVisibility').value};
+    if(!patch.title)throw new Error('A title is required.');
+    var imageFile=$('#editThumbnail').files[0];
+    if(imageFile){
+      if(!imageFile.type||imageFile.type.indexOf('image/')!==0)throw new Error('Choose an image file for the thumbnail.');
+      if(imageFile.size>8*1024*1024)throw new Error('Thumbnail must be 8 MB or smaller.');
+      var ext=(imageFile.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';
+      var path=ses.user.id+'/t/'+Date.now()+'-custom.'+ext;
+      $('#editStatus').textContent='Uploading thumbnail…';
+      await put(path,imageFile);
+      patch.thumb_path=path;
+    }
+    $('#editStatus').textContent='Saving changes…';
+    await api('/rest/v1/videos?id=eq.'+encodeURIComponent(String(editingVideo.id))+'&user_id=eq.'+encodeURIComponent(ses.user.id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify(patch)});
+    Object.assign(editingVideo,patch);
+    editDlg.close();editingVideo=null;studioPage('content');
+  }catch(e){$('#editStatus').textContent='Could not save: '+String(e.message).slice(0,180)}
+  btn.disabled=false;
+}
+
 var dlg=$('#dlg');
 $('#up').onclick=function(){if(!ses||!mych)return openAcct(ses?'Create a channel before uploading.':'Log in to upload videos.');$('#st').textContent='';$('#pb').style.width=0;dlg.showModal()};
 $('#cx').onclick=function(){dlg.close()};
@@ -549,13 +604,14 @@ $('#go').onclick=async function(){
   var btn=this;btn.disabled=true;
   try{
     $('#st').textContent='Preparing…';var p=await probe(URL.createObjectURL(f));
+    var customThumb=$('#thumbFile').files[0];if(customThumb){if(customThumb.type.indexOf('image/')!==0)throw new Error('Choose an image for the thumbnail.');if(customThumb.size>8*1024*1024)throw new Error('Thumbnail must be 8 MB or smaller.');p.thumb=customThumb;}
     var safeName=f.name.replace(/[^a-zA-Z0-9._-]/g,'_').slice(-120)||'video';var stamp=Date.now()+'-'+safeName,vp=ses.user.id+'/v/'+stamp,tp='';
     await put(vp,f,function(x){$('#pb').style.width=Math.round(x*100)+'%';$('#st').textContent='Uploading '+Math.round(x*100)+'%'});
     if(p.thumb){tp=ses.user.id+'/t/'+stamp+'.jpg';await put(tp,p.thumb)}
     $('#st').textContent='Saving…';
     await api('/rest/v1/videos',{method:'POST',body:JSON.stringify({title:$('#ti').value.trim()||f.name.replace(/\.[^.]+$/,''),
       description:$('#de').value,channel:mych.name,channel_id:mych.id,user_id:ses.user.id,video_path:vp,thumb_path:tp,duration:p.dur||0})});
-    $('#f').value='';$('#ti').value='';$('#de').value='';$('#pb').style.width='100%';$('#st').textContent='Upload complete!';dlg.close();load();
+    $('#f').value='';$('#ti').value='';$('#de').value='';$('#thumbFile').value='';$('#pb').style.width='100%';$('#st').textContent='Upload complete!';dlg.close();load();
   }catch(e){$('#st').textContent='Upload failed: '+String(e.message).slice(0,160)}
   btn.disabled=false};
 
