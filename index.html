@@ -468,12 +468,7 @@ function watch(id,isShort){
     p.addEventListener('dblclick',function(e){if(e.target.closest('button'))return;if(document.fullscreenElement)document.exitFullscreen();else if(p.requestFullscreen)p.requestFullscreen()});
     el.addEventListener('click',function(){if(el.paused)el.play();else el.pause()});
   })();
-  var reportButton=$('#report');if(reportButton)reportButton.onclick=function(){if(!ses)return openAcct('Log in to report this video.');var reason=prompt('Why are you reporting this video?
-Spam or misleading
-Harassment or bullying
-Harmful or dangerous
-Hateful content
-Other');if(!reason)return;api('/rest/v1/video_reports',{method:'POST',body:JSON.stringify({video_id:id,reporter_id:ses.user.id,reason:reason.slice(0,500)})}).then(function(){alert('Report submitted. Thank you.')}).catch(function(e){alert('Could not submit report: '+e.message.slice(0,120))})};
+  var reportButton=$('#report');if(reportButton)reportButton.onclick=function(){if(!ses)return openAcct('Log in to report this video.');var reason=prompt('Why are you reporting this video?\\nSpam or misleading\\nHarassment or bullying\\nHarmful or dangerous\\nHateful content\\nOther');if(!reason)return;api('/rest/v1/video_reports',{method:'POST',body:JSON.stringify({video_id:id,reporter_id:ses.user.id,reason:reason.slice(0,500)})}).then(function(){alert('Report submitted. Thank you.')}).catch(function(e){alert('Could not submit report: '+e.message.slice(0,120))})};
   var adminRemoveButton=$('#adminRemove');if(isAdmin&&adminRemoveButton)adminRemoveButton.onclick=function(){if(!confirm('Remove this video as an administrator?'))return;api('/rest/v1/videos?id=eq.'+id,{method:'DELETE'}).then(function(){vids=vids.filter(function(x){return x.id!==id});home()}).catch(function(e){alert('Admin removal failed: '+e.message.slice(0,120))})};
   var subscribeButton=$('#sb');if(subscribeButton)subscribeButton.onclick=function(){if(ses&&mych&&mych.name===v.channel)return;var o=subs();o[v.channel]=!o[v.channel];setSubs(o);watch(id)};
   function react(k,b){v[k]=(v[k]||0)+1;b.innerHTML=(k==='likes'?IC.up:IC.dn)+num(v[k]);var o={};o[k]=v[k];api('/rest/v1/videos?id=eq.'+id,{method:'PATCH',body:JSON.stringify(o)}).catch(function(){})}
