@@ -338,13 +338,16 @@ function renderRoute(){
  if(p==='/'){home();return}if(p==='/shorts'){shortFeed();return}
  if(p==='/feed/subscriptions'){subscriptionsPage();return}if(p==='/feed/you'){youPage();return}
  if(p==='/studio'){if(isAdmin)adminPage();else msg('<h2>Creator Studio</h2><p class="s">Sign in to manage your channel.</p>');return}
+ var videoId=new URLSearchParams(location.search).get('v');
+ if((p==='/short'||p==='/portrait')&&videoId){watch(videoId,true);return}
+ if(p==='/video'&&videoId){watch(videoId,false);return}
  var sm=p.match(/^\/(?:short|portrait)\/([^/]+)$/);if(sm){watch(decodeURIComponent(sm[1]),true);return}
  var vm=p.match(/^\/video\/([^/]+)$/);if(vm){watch(decodeURIComponent(vm[1]),false);return}
  var cm=p.match(/^\/@(.+)$/);if(cm){chanPage(decodeURIComponent(cm[1]));return}
  msg('<h2>Page not found</h2><p><a href="/">Return to GorillaTube</a></p>');
 }
 window.addEventListener('popstate',renderRoute);
-app.addEventListener('click',function(e){var c=e.target.closest('.chl');if(c){routeTo('/@'+encodeURIComponent(c.dataset.ch));return}var k=e.target.closest('.card');if(k)routeTo((location.pathname==='/shorts'?'/short/':'/video/')+encodeURIComponent(k.dataset.id))});
+app.addEventListener('click',function(e){var c=e.target.closest('.chl');if(c){routeTo('/@'+encodeURIComponent(c.dataset.ch));return}var k=e.target.closest('.card');if(k)routeTo((location.pathname==='/shorts'?'/short':'/video')+'?v='+encodeURIComponent(k.dataset.id))});
 document.querySelector('.logo').onclick=function(){query='';$('#q').value='';routeTo('/')};
 document.querySelectorAll('[data-route]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();routeTo(a.getAttribute('data-route'))})});
 $('#sf').onsubmit=function(e){e.preventDefault();query=$('#q').value;routeTo('/')};
