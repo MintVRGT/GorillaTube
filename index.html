@@ -269,7 +269,17 @@ function chanPage(name){var l=vids.filter(function(v){return v.channel===name}),
 function watch(id,isShort){
   app.onclick=null;
   app.classList.toggle('short-view',!!isShort);
-  var v=vids.find(function(x){return x.id===id});if(!v)return home();
+  var v=vids.find(function(x){return String(x.id)===String(id)});
+  if(!v){
+    msg('<p>Loading video…</p>');
+    api('/rest/v1/videos?select=*&id=eq.'+encodeURIComponent(String(id))+'&limit=1')
+      .then(function(rows){
+        if(!rows||!rows.length){msg('<h2>Video not found</h2><p class="s">No video exists with ID '+esc(id)+'.</p><p><a href="/">Return to GorillaTube</a></p>');return}
+        vids.push(rows[0]);watch(String(id),isShort);
+      })
+      .catch(function(e){msg('<h2>Could not load video</h2><p class="s">'+esc(e.message).slice(0,240)+'</p><p><a href="/">Return to GorillaTube</a></p>')});
+    return;
+  }
   v.views=(v.views||0)+1;api('/rest/v1/videos?id=eq.'+id,{method:'PATCH',body:JSON.stringify({views:v.views})}).catch(function(){});
   var s=subs(),mine=ses&&v.user_id===ses.user.id,selfChannel=!!(ses&&mych&&mych.name===v.channel),others=vids.filter(function(x){return x.id!==id});
   app.innerHTML='<div class="watch"><div><div class="player'+(isShort?' short-player':'')+'" id="player"><video id="playerVideo" src="'+pub(v.video_path)+'" autoplay playsinline></video><div class="player-top"><button class="player-btn" id="settingsBtn" title="Settings">⋮</button></div><div class="player-controls"><div class="player-progress" id="progress"><div class="player-progress-fill" id="progressFill"></div></div><div class="player-control-row"><button class="player-btn" id="playBtn" aria-label="Play or pause">▶</button><button class="player-btn" id="muteBtn" aria-label="Mute">◖</button><span class="player-time" id="playerTime">0:00 / 0:00</span><span class="player-spacer"></span><button class="player-btn" id="fullBtn" title="Full screen">⛶</button></div></div><div class="player-menu" id="playerMenu" hidden><button id="speedBtn">Playback speed <span>Normal ›</span></button><button id="pipBtn">Picture-in-picture</button></div></div>' +
