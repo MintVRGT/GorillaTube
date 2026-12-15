@@ -96,6 +96,27 @@ header{padding:10px 16px}main{padding:12px 16px 40px}
 .report-btn{background:#ffffff18}
 @media(max-width:560px){.player{border-radius:0}.player-btn{width:34px;height:34px}}
 
+
+/* Yellow interaction states and touch-friendly comments */
+::selection{background:#ffd400;color:#171717}
+:focus-visible{outline:2px solid #ffd400!important;outline-offset:3px}
+input,textarea,button{-webkit-tap-highlight-color:transparent;accent-color:#ffd400}
+.cmin{display:flex;gap:10px;align-items:center;margin:14px 0;flex-wrap:wrap}
+.cmin input{flex:1 1 180px;min-width:0;min-height:44px;border:1px solid var(--bd);border-radius:22px;padding:10px 14px;background:var(--chip);color:var(--tx);outline:none;touch-action:manipulation}
+.cmin input:focus{border-color:#ffd400;box-shadow:0 0 0 2px #ffd40035}
+#cs{min-height:42px;touch-action:manipulation}
+#commentStatus{flex-basis:100%;font-size:13px;color:var(--tx2);min-height:1em}
+#commentStatus.error{color:#e5a000}
+.player-top{top:auto;bottom:62px;right:12px}
+.player-menu{bottom:108px}
+@media(max-width:560px){
+ .cmin{gap:8px}
+ .cmin input{flex-basis:100%;width:100%;font-size:16px}
+ #cs{margin-left:auto}
+ .player-top{bottom:60px;right:10px}
+ .player-menu{bottom:104px;right:8px}
+}
+
 </style>
 </head>
 <body>
@@ -229,7 +250,7 @@ function watch(id){
     '<button class="pill'+(s[v.channel]?'':' main')+'" id="sb">'+(s[v.channel]?'Subscribed':'Subscribe')+'</button><span class="sp"></span>'+
     '<button class="pill" id="lk">'+IC.up+num(v.likes)+'</button><button class="pill" id="dl">'+IC.dn+num(v.dislikes)+'</button>'+(mine?'<button class="pill" id="rm">Delete</button>':'')+'</div>'+
     '<div class="desc"><b>'+num(v.views)+' views &nbsp; '+ago(v.created_at)+'</b>'+(v.description?'\n'+esc(v.description):'')+'</div>'+
-    '<h3 id="cn">Comments</h3><div class="cmin">'+av(mych?mych.name:null)+'<input id="ci" placeholder="'+(mych?'Add a comment…':'Log in to comment')+'"'+(mych?'':' readonly')+'><button class="pill main" id="cs">Comment</button></div>'+
+    '<h3 id="cn">Comments</h3><div class="cmin">'+av(mych?mych.name:null)+'<input id="ci" type="text" maxlength="2000" autocomplete="off" enterkeyhint="send" placeholder="'+(mych?'Add a comment…':'Log in to comment')+'"'+(mych?'':' readonly')+'><button type="button" class="pill main" id="cs">Comment</button><div id="commentStatus" role="status" aria-live="polite"></div></div>'+
     '<div id="cl"></div></div><div class="side">'+others.map(function(x){return card(x,1)}).join('')+'</div></div>';
   window.scrollTo(0,0);
   (function setupPlayer(){
@@ -261,10 +282,23 @@ function watch(id){
   function comments(){api('/rest/v1/comments?select=*&video_id=eq.'+id+'&order=created_at.desc').then(function(c){
     $('#cn').textContent=c.length+' Comments';
     $('#cl').innerHTML=c.map(function(x){return '<div class="cm">'+av(x.author)+'<div><b>'+chn(x.author||'?')+'</b> <span class="s">'+ago(x.created_at)+'</span>'+(x.is_pinned?'<span class="s"> · Pinned</span>':'')+'<div>'+esc(x.body)+'</div>'+(isAdmin?'<div class="row"><button class="pill" data-pin="'+x.id+'">'+(x.is_pinned?'Unpin':'Pin')+'</button><button class="pill" data-delcomment="'+x.id+'">Remove</button></div>':'')+'</div></div>'}).join('')}).catch(function(){})}
-  function post(){if(!mych)return openAcct();var i=$('#ci'),t=i.value.trim();if(!t)return;i.value='';
-    api('/rest/v1/comments',{method:'POST',body:JSON.stringify({video_id:id,author:mych.name,body:t,user_id:ses.user.id})}).then(comments)}
+  var posting=false;
+  function post(){
+    if(!ses||!mych){openAcct('Log in and create a channel to comment.');return}
+    var i=$('#ci'),status=$('#commentStatus'),t=i.value.trim();
+    if(!t){status.textContent='Write a comment first.';status.className='error';i.focus();return}
+    if(posting)return;
+    posting=true;$('#cs').disabled=true;$('#cs').textContent='Posting…';status.textContent='';status.className='';
+    api('/rest/v1/comments',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({video_id:id,author:mych.name,body:t,user_id:ses.user.id})})
+      .then(function(){i.value='';status.textContent='Comment posted.';comments()})
+      .catch(function(err){status.textContent='Could not post comment: '+err.message.slice(0,180);status.className='error'})
+      .then(function(){posting=false;var b=$('#cs');if(b){b.disabled=false;b.textContent='Comment'}})
+  }
   $('#cl').onclick=function(e){var pin=e.target.closest('[data-pin]'),del=e.target.closest('[data-delcomment]');if(pin){api('/rest/v1/comments?id=eq.'+pin.dataset.pin,{method:'PATCH',body:JSON.stringify({is_pinned:!pin.textContent.includes('Unpin')})}).then(comments).catch(function(err){alert('Could not pin comment: '+err.message.slice(0,100))})}if(del&&confirm('Remove this comment?'))api('/rest/v1/comments?id=eq.'+del.dataset.delcomment,{method:'DELETE'}).then(comments).catch(function(err){alert('Could not remove comment: '+err.message.slice(0,100))})};
-  $('#cs').onclick=post;$('#ci').onclick=function(){if(!mych)openAcct()};$('#ci').onkeydown=function(e){if(e.key==='Enter')post()};comments()}
+  $('#cs').addEventListener('click',function(e){e.preventDefault();post()});
+  $('#ci').addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.isComposing){e.preventDefault();post()}});
+  $('#ci').addEventListener('input',function(){$('#commentStatus').textContent='';$('#commentStatus').className=''});
+  comments()}
 
 app.addEventListener('click',function(e){var c=e.target.closest('.chl');if(c)return chanPage(c.dataset.ch);var k=e.target.closest('.card');if(k)watch(k.dataset.id)});
 $('#home').onclick=function(){query='';$('#q').value='';home()};
