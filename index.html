@@ -379,16 +379,44 @@ body.studio-mode .live-copy-row button,body.studio-mode .live-actions button{bac
 .short-feed-actions button:hover{background:#176b35}
 @media(max-width:560px){.shorts-heading{padding:0 4px}.shorts-feed{height:calc(100dvh - 170px);min-height:360px;gap:10px}.short-feed-item{width:min(100%,440px);height:calc(100dvh - 180px);min-height:340px;border-radius:12px}}
 
+
+/* GorillaTube YouTube-style shell with green/yellow brand colors */
+:root{--yt-bg:#0f0f0f;--yt-panel:#181818;--yt-hover:#272727;--yt-text:#f1f1f1;--yt-muted:#aaa;--yt-line:#303030;--yt-green:#176b35;--yt-yellow:#ffd400}
+html,body{background:var(--yt-bg);color:var(--yt-text)}body{font-family:Roboto,Arial,sans-serif}
+.yt-header{height:58px;position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:#0f0f0f;border-bottom:1px solid #202020;padding:0 22px;gap:28px}
+.header-left{display:flex;align-items:center;gap:18px;flex:none}.menu-toggle{width:40px;height:40px;border:0;border-radius:50%;background:transparent;color:#eee;font-size:20px}.menu-toggle:hover{background:#272727}
+.yt-header .logo{font-family:Roboto,Arial,sans-serif;font-size:20px;letter-spacing:-.7px;color:#f5f5f5;gap:8px;white-space:nowrap}.yt-header .logo i{width:30px;height:21px;background:#ffd400;border-radius:7px}.yt-header .logo i:after{border-left-color:#176b35}
+.yt-header .search{max-width:680px;height:40px}.yt-header .search input{background:#121212;border:1px solid #303030;border-radius:22px 0 0 22px;padding:0 18px;color:#fff}.yt-header .search input:focus{border-color:#176b35;outline:1px solid #176b35}.yt-header .search button{width:64px;border:1px solid #303030;border-left:0;border-radius:0 22px 22px 0;background:#222;color:#eee}.yt-header .search button svg{width:22px;height:22px;fill:currentColor}
+.header-actions{display:flex;align-items:center;gap:12px;flex:none}.create-action,.profile-action{height:38px;border:0;border-radius:22px;padding:0 15px;background:#272727;color:#f1f1f1;font-weight:600;white-space:nowrap}.create-action span{font-size:21px;vertical-align:-2px;margin-right:5px;color:#ffd400}.profile-action{background:#176b35;color:#fff;min-width:68px}
+.main-sidebar{position:fixed;z-index:20;top:calc(58px + env(safe-area-inset-top,0px));bottom:0;left:0;width:240px;overflow-y:auto;background:#0f0f0f;padding:12px 12px 24px;transition:transform .2s ease}.side-nav{display:grid;gap:3px}.side-nav a{height:42px;display:flex;align-items:center;gap:22px;padding:0 14px;border-radius:10px;color:#eee;text-decoration:none;font-size:14px}.side-nav a span{width:22px;text-align:center;font-size:19px;color:#ddd}.side-nav a:hover,.side-nav a.active{background:#272727}.side-nav a.active span{color:#ffd400}.side-nav h3{font-size:16px;margin:12px 12px 7px;font-weight:600}.side-divider{height:1px;background:#303030;margin:12px 0}
+body>main#app{margin-left:240px;padding:22px 26px 50px;min-height:calc(100vh - 58px);background:#0f0f0f}.site-nav{display:none!important}.mobile-bottom-nav{display:none}
+#app .grid{grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:38px 16px}#app .card{min-width:0}#app .th{border-radius:12px;background-color:#222;transition:border-radius .15s ease}#app .card:hover .th{border-radius:5px}#app .meta{gap:12px;margin-top:12px;align-items:flex-start}#app .t{font-family:Roboto,Arial,sans-serif;font-size:15px;font-weight:600;letter-spacing:0;color:#f1f1f1}#app .s{font-family:Roboto,Arial,sans-serif;color:#aaa;line-height:1.55}#app .empty{color:#ddd}#app h1,#app h2,#app h3{font-family:Roboto,Arial,sans-serif;letter-spacing:0}
+#app .watch{max-width:1600px;grid-template-columns:minmax(0,1fr) 390px;gap:24px}#app .watch h1{font-size:20px;font-weight:700}#app .desc{background:#272727;color:#eee;border-radius:12px}#app .watch .pill{background:#272727;color:#eee;font-family:Roboto,Arial,sans-serif;letter-spacing:0}#app .watch .pill.main{background:#ffd400;color:#151515}#app .banner{border-bottom:1px solid #303030;margin-bottom:20px}
+body.studio-mode .main-sidebar,body.studio-mode .mobile-bottom-nav{display:none}body.studio-mode>main#app{margin-left:0;padding:0;background:#101010}body.studio-mode .yt-header{background:#101010}body.sidebar-collapsed .main-sidebar{transform:translateX(-100%)}body.sidebar-collapsed>main#app{margin-left:0}
+@media(min-width:1500px){#app .grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:1100px){#app .watch{grid-template-columns:1fr}.header-left{gap:8px}.yt-header{gap:14px;padding:0 14px}}
+@media(max-width:760px){
+.yt-header{height:56px;padding:0 10px;gap:8px}.header-left{gap:5px}.menu-toggle{display:none}.yt-header .logo{font-size:17px}.yt-header .logo i{width:26px;height:19px}.yt-header .search{height:36px;min-width:0}.yt-header .search input{padding:0 10px;font-size:14px}.yt-header .search button{width:42px;padding:0 9px}.header-actions{gap:5px}.create-action{width:38px;padding:0;font-size:0;background:transparent}.create-action span{font-size:24px;margin:0}.profile-action{min-width:48px;padding:0 9px;font-size:12px}
+.main-sidebar{display:none}body>main#app{margin-left:0;padding:16px 12px 86px;min-height:calc(100vh - 56px)}#app .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 10px}#app .th{border-radius:9px}#app .meta{gap:8px;margin-top:8px}#app .meta .av{width:30px;height:30px;font-size:12px}#app .t{font-size:13px}#app .s{font-size:11px}
+.mobile-bottom-nav{display:flex;position:fixed;z-index:35;left:0;right:0;bottom:0;height:62px;padding-bottom:env(safe-area-inset-bottom,0px);background:#0f0f0f;border-top:1px solid #303030;justify-content:space-around;align-items:center}.mobile-bottom-nav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#ddd;text-decoration:none;font-size:10px}.mobile-bottom-nav a span{font-size:21px;line-height:1.2}.mobile-bottom-nav a.active span{color:#ffd400}
+#app .watch{gap:12px}#app .watch .player{border-radius:0;margin:0 -12px;width:calc(100% + 24px)}#app .watch h1{font-size:18px}#app .side .card{gap:8px}
+}
+@media(max-width:380px){.yt-header .logo span{display:none}#app .grid{grid-template-columns:1fr}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 </head>
 <body>
-<header>
-  <div class="logo" id="home"><i></i>GorillaTube</div>
-  <form class="search" id="sf"><input id="q" placeholder="Search" autocomplete="off"><button aria-label="Search"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></button></form>
-  <button class="pill main" id="up"><svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>Upload</button>
-  <button class="pill" id="acct">Log in</button>
+<header class="yt-header">
+  <div class="header-left"><button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button><div class="logo" id="home"><i></i><span>GorillaTube</span></div></div>
+  <form class="search" id="sf"><input id="q" placeholder="Search" autocomplete="off" aria-label="Search"><button aria-label="Search"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></button></form>
+  <div class="header-actions"><button class="create-action" id="up"><span>＋</span> Create</button><button class="profile-action" id="acct" aria-label="Account">Log in</button></div>
 </header>
+<aside class="main-sidebar" id="mainSidebar"><nav class="side-nav">
+  <a href="/" data-route="/"><span>⌂</span>Home</a><a href="/shorts" data-route="/shorts"><span>▣</span>Shorts</a><a href="/feed/subscriptions" data-route="/feed/subscriptions"><span>▤</span>Subscriptions</a>
+  <div class="side-divider"></div><h3>You</h3><a href="/feed/you" data-route="/feed/you"><span>◉</span>Your channel</a><a href="/feed/you" data-route="/feed/you"><span>◷</span>History</a><a href="/studio/content" data-route="/studio/content"><span>▧</span>Your videos</a>
+  <div class="side-divider"></div><h3>Explore</h3><a href="/live" data-route="/live"><span>●</span>Live</a>
+</nav></aside>
+<nav class="mobile-bottom-nav"><a href="/" data-route="/"><span>⌂</span>Home</a><a href="/shorts" data-route="/shorts"><span>▣</span>Shorts</a><a href="/feed/subscriptions" data-route="/feed/subscriptions"><span>▤</span>Subscriptions</a><a href="/feed/you" data-route="/feed/you"><span>◉</span>You</a></nav>
 <nav class="site-nav"><a href="/" data-route="/">Home</a><a href="/live" data-route="/live">Live</a><a href="/feed/subscriptions" data-route="/feed/subscriptions">Subscriptions</a><a href="/shorts" data-route="/shorts">Shorts</a><a href="/feed/you" data-route="/feed/you">You</a></nav>
 <main id="app"></main>
 
@@ -522,7 +550,7 @@ function load(){msg('<p>Loading…</p>');
   })}
 function grid(l,empty){return l.length?'<div class="grid">'+l.map(function(v){return card(v)}).join('')+'</div>':'<div class="empty"><h2>'+empty+'</h2></div>'}
 function home(){var l=vids.filter(function(v){return !query||(v.title+' '+v.channel+' '+(v.description||'')).toLowerCase().indexOf(query.toLowerCase())>-1});
-  app.innerHTML=grid(l,vids.length?'No videos match':'No videos yet')}
+  app.innerHTML='<div class="home-heading"><h1 style="font-size:22px;font-weight:700;margin:0 0 22px">'+(query?'Search results':'Recommended')+'</h1></div>'+grid(l,vids.length?'No videos match':'No videos yet')}
 function chanPage(name){var l=vids.filter(function(v){return v.channel===name}),s=subs(),own=!!(ses&&mych&&mych.name===name);
   app.innerHTML='<div class="banner">'+av(name,1)+'<div><h1 style="margin:0">'+esc(name)+'</h1><div class="s">'+l.length+' videos</div></div>'+
     (own?'':'<button class="pill'+(s[name]?'':' main')+'" id="sb">'+(s[name]?'Subscribed':'Subscribe')+'</button>')+'</div>'+grid(l,'No videos yet');
@@ -668,7 +696,7 @@ app.addEventListener('click',function(e){
  var sr=e.target.closest('[data-studio-route]');if(sr){e.preventDefault();routeTo(sr.getAttribute('data-studio-route'));return}
  var st=e.target.closest('[data-studio-tab]');if(st){e.preventDefault();routeTo('/studio/content?tab='+st.getAttribute('data-studio-tab'));return}
  var c=e.target.closest('.chl');if(c){routeTo('/@'+encodeURIComponent(c.dataset.ch));return}var k=e.target.closest('.card');if(k)routeTo((location.pathname==='/shorts'?'/short':'/video')+'?v='+encodeURIComponent(k.dataset.id))});
-document.querySelector('.logo').onclick=function(){query='';$('#q').value='';routeTo('/')};
+document.querySelector('.logo').onclick=function(){query='';$('#q').value='';routeTo('/')};$('#menuToggle').onclick=function(){document.body.classList.toggle('sidebar-collapsed')};
 document.querySelectorAll('[data-route]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();routeTo(a.getAttribute('data-route'))})});
 $('#sf').onsubmit=function(e){e.preventDefault();query=$('#q').value;routeTo('/')};
 
