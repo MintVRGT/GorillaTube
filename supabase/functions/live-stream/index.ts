@@ -1,5 +1,5 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
-import { AccessToken, IngressClient, IngressInput } from "npm:livekit-server-sdk";
+import { AccessToken, IngressInput, LiveKitAPI } from "npm:livekit-server-sdk";
 
 const cors = {
   "Access-Control-Allow-Origin": "*",
@@ -21,7 +21,8 @@ const livekitSecret = Deno.env.get("LIVEKIT_API_SECRET")!;
 const admin = createClient(supabaseUrl, serviceKey, {
   auth: { persistSession: false, autoRefreshToken: false },
 });
-const ingress = new IngressClient(livekitUrl, livekitKey, livekitSecret);
+const livekit = new LiveKitAPI({ host: livekitUrl, apiKey: livekitKey, secret: livekitSecret });
+const ingress = livekit.ingress;
 
 async function getUser(req: Request) {
   const header = req.headers.get("Authorization") || "";
@@ -91,6 +92,11 @@ Deno.serve(async (req) => {
       const allowed = ["Gorilla Tag", "Gorilla Tag Clones", "Gorilla Tag Horror", "Gorilla Tag Fangames", "Other"];
       const category = allowed.includes(body.category) ? body.category : "Other";
       if (!title || !channelName) return json({ error: "A stream title and channel are required." }, 400);
+
+      const { data: channel, error: channelError } = await admin.from("channels")
+        .select("id,name").eq("user_id", user.id).maybeSingle();
+      if (channelError) throw channelError;
+      if (!channel || channel.name !== channelName) return json({ error: "Your channel could not be verified." }, 403);
 
       const { count, error: countError } = await admin.from("live_streams")
         .select("id", { count: "exact", head: true })
