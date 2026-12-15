@@ -257,7 +257,12 @@ function card(v,side){
   '<div class="meta">'+(side?'':av(v.channel))+'<div><div class="t">'+esc(v.title)+'</div><div class="s">'+chn(v.channel)+'<br>'+num(v.views)+' views &bull; '+ago(v.created_at)+'</div></div></div></div>'}
 function load(){msg('<p>Loading…</p>');
   return api('/rest/v1/videos?select=*&order=created_at.desc').then(function(a){vids=a;renderRoute()})
-  .catch(function(e){msg('<h2>Could not load videos</h2><p>'+esc(e.message).slice(0,200)+'</p>')})}
+  .catch(function(e){
+    // The video-list request is background data; never let its failure replace another page.
+    var path=location.pathname||'/';
+    if(path==='/'&&!new URLSearchParams(location.search).has('v'))
+      msg('<h2>Could not load videos</h2><p>'+esc(e.message).slice(0,200)+'</p>');
+  })}
 function grid(l,empty){return l.length?'<div class="grid">'+l.map(function(v){return card(v)}).join('')+'</div>':'<div class="empty"><h2>'+empty+'</h2></div>'}
 function home(){var l=vids.filter(function(v){return !query||(v.title+' '+v.channel+' '+(v.description||'')).toLowerCase().indexOf(query.toLowerCase())>-1});
   app.innerHTML=grid(l,vids.length?'No videos match':'No videos yet')}
