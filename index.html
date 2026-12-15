@@ -117,6 +117,26 @@ input,textarea,button{-webkit-tap-highlight-color:transparent;accent-color:#ffd4
  .player-menu{bottom:104px;right:8px}
 }
 
+
+/* Ensure the custom player controls sit above the video hit surface. */
+#app{position:relative;z-index:1}
+.watch,.watch>div,.player{min-width:0}
+.player{position:relative;isolation:isolate;overflow:hidden}
+.player video{position:relative;z-index:0;pointer-events:auto}
+.player-controls,.player-top,.player-menu{position:absolute;z-index:10;pointer-events:auto}
+.player-controls{bottom:0;left:0;right:0}
+.player-top{top:auto;bottom:62px;right:12px}
+.player-menu{bottom:108px;right:12px}
+.player button,.watch button,.cmin input{position:relative;touch-action:manipulation;pointer-events:auto}
+.watch button:disabled{opacity:.6;cursor:wait}
+@media(max-width:560px){
+ .player-controls{padding-bottom:max(10px,env(safe-area-inset-bottom))}
+ .player-top{bottom:60px;right:10px}
+ .player-menu{bottom:104px;right:8px}
+ .watch .row{gap:6px}
+ .watch .row .pill{min-height:40px}
+}
+
 </style>
 </head>
 <body>
@@ -242,6 +262,7 @@ function chanPage(name){var l=vids.filter(function(v){return v.channel===name}),
   $('#sb').onclick=function(){var o=subs();o[name]=!o[name];setSubs(o);chanPage(name)};window.scrollTo(0,0)}
 
 function watch(id){
+  app.onclick=null;
   var v=vids.find(function(x){return x.id===id});if(!v)return home();
   v.views=(v.views||0)+1;api('/rest/v1/videos?id=eq.'+id,{method:'PATCH',body:JSON.stringify({views:v.views})}).catch(function(){});
   var s=subs(),mine=ses&&v.user_id===ses.user.id,others=vids.filter(function(x){return x.id!==id});
