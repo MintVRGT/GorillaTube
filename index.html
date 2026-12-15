@@ -263,7 +263,6 @@ body.studio-mode .bar b{background:#ffd400}
   <p class="s" id="editStatus">Update your video's details.</p>
   <label>Title</label><input id="editTitle" maxlength="120">
   <label>Description</label><textarea id="editDescription" rows="4"></textarea>
-  <label>Visibility</label><select id="editVisibility"><option value="public">Public</option><option value="unlisted">Unlisted</option><option value="private">Private</option></select>
   <label>Thumbnail</label><input type="file" id="editThumbnail" accept="image/*">
   <div class="s">Choose an image to replace the current thumbnail. Leave blank to keep it.</div>
   <div class="row" style="justify-content:flex-end;margin-top:14px"><button class="pill" id="editCancel">Cancel</button><button class="pill main" id="editSave">Save changes</button></div>
@@ -523,7 +522,7 @@ function studioPage(section){
       '<p class="studio-description">'+(tab==='videos'?'All videos uploaded to your channel':tab==='shorts'?'Short videos uploaded to your channel':'Manage '+tab+' on your channel')+'</p>'+
       '<div class="studio-filter-row"><label class="studio-filter">⌕ <input id="studioFilter" placeholder="Filter" autocomplete="off"></label><button type="button" id="studioFilterButton">Filter</button></div>'+
       '<div class="studio-table-wrap"><table class="studio-table"><thead><tr><th>Video</th><th>Visibility</th><th>Restrictions</th><th>Date</th><th>Views</th><th>Comments</th><th>Likes (vs. dislikes)</th><th>Actions</th></tr></thead><tbody id="studioRows">'+
-      (rows.length?rows.map(function(v){var desc=(v.description||'').slice(0,90);return '<tr><td><div class="studio-video-cell"><div class="studio-thumb" style="background-image:url(&quot;'+(v.thumb_path?pub(v.thumb_path):'')+'&quot;)"></div><div><div class="studio-video-title">'+esc(v.title)+'</div><div class="studio-video-sub">'+esc(desc)+'</div></div></div></td><td>'+(esc(v.visibility||'public'))+'</td><td class="studio-muted">—</td><td>'+esc(v.created_at?new Date(v.created_at).toLocaleDateString():'—')+'</td><td>'+num(v.views)+'</td><td>'+num(v.comment_count||0)+'</td><td>'+num(v.likes)+'</td><td><button class="pill" type="button" data-edit-video="'+esc(v.id)+'">Edit</button></td></tr>'}).join(''):'<tr><td colspan="7"><div class="studio-empty"><strong>'+(tab==='videos'?'No videos yet':'Nothing here yet')+'</strong>'+(tab==='videos'?'Upload a video to get started.':'Your '+esc(tab)+' will show up here when you add them.')+'</div></td></tr>')+
+      (rows.length?rows.map(function(v){var desc=(v.description||'').slice(0,90);return '<tr><td><div class="studio-video-cell"><div class="studio-thumb" style="background-image:url(&quot;'+(v.thumb_path?pub(v.thumb_path):'')+'&quot;)"></div><div><div class="studio-video-title">'+esc(v.title)+'</div><div class="studio-video-sub">'+esc(desc)+'</div></div></div></td><td>'+(esc(v.visibility||'public'))+'</td><td class="studio-muted">—</td><td>'+esc(v.created_at?new Date(v.created_at).toLocaleDateString():'—')+'</td><td>'+num(v.views)+'</td><td>'+num(v.comment_count||0)+'</td><td>'+num(v.likes)+'</td><td><button class="pill" type="button" data-edit-video="'+esc(v.id)+'">Edit</button></td></tr>'}).join(''):'<tr><td colspan="8"><div class="studio-empty"><strong>'+(tab==='videos'?'No videos yet':'Nothing here yet')+'</strong>'+(tab==='videos'?'Upload a video to get started.':'Your '+esc(tab)+' will show up here when you add them.')+'</div></td></tr>')+
       '</tbody></table></div>';
   }else if(section==='dashboard'){
     content='<h1 class="studio-title">Channel dashboard</h1><div class="studio-placeholder"><h2>Welcome to Creator Studio</h2><p>Manage your GorillaTube channel, review your uploads, and keep track of your content.</p><button class="studio-create" id="studioViewContent">View channel content</button></div>';
@@ -564,7 +563,6 @@ function openVideoEditor(id){
   editingVideo=v;
   $('#editTitle').value=v.title||'';
   $('#editDescription').value=v.description||'';
-  $('#editVisibility').value=v.visibility||'public';
   $('#editThumbnail').value='';
   $('#editStatus').textContent='Editing: '+(v.title||'Untitled video');
   editDlg.showModal();
@@ -574,7 +572,7 @@ $('#editSave').onclick=async function(){
   if(!editingVideo)return;
   var btn=this;btn.disabled=true;
   try{
-    var patch={title:$('#editTitle').value.trim(),description:$('#editDescription').value,visibility:$('#editVisibility').value};
+    var patch={title:$('#editTitle').value.trim(),description:$('#editDescription').value};
     if(!patch.title)throw new Error('A title is required.');
     var imageFile=$('#editThumbnail').files[0];
     if(imageFile){
