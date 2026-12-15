@@ -47,7 +47,7 @@ dialog{border:0;border-radius:16px;background:var(--bg);color:var(--tx);width:mi
 dialog::backdrop{background:#0008}
 dialog h2,h3{font-family:var(--fn);font-weight:400;letter-spacing:.5px}
 dialog label{display:block;margin:12px 0 2px;color:var(--tx2);font-size:13px}
-dialog input,dialog textarea{width:100%;border:1px solid var(--bd);border-radius:8px;padding:8px;background:transparent;color:var(--tx)}
+dialog input,dialog textarea,dialog select{width:100%;border:1px solid var(--bd);border-radius:8px;padding:8px;background:var(--bg);color:var(--tx)}
 .bar{height:6px;border-radius:3px;background:var(--bg2);margin-top:12px;overflow:hidden}
 .bar b{display:block;height:100%;width:0;background:var(--red)}
 .empty{text-align:center;color:var(--tx2);padding:60px 16px}
@@ -342,7 +342,8 @@ body.studio-mode.studio-dark .studio-theme-toggle{border-color:#555;color:#f1f1f
 </dialog>
 
 <dialog id="dlg">
-  <h2 style="margin:0">Upload video</h2>
+  <h2 style="margin:0" id="uploadHeading">Upload video</h2>
+  <label>Content type</label><select id="uploadType"><option value="video">Video</option><option value="short">Short</option></select>
   <label>Video file</label><input type="file" id="f" accept="video/*">
   <label>Title</label><input id="ti" placeholder="Leave blank to use the file name">
   <label>Description</label><textarea id="de" rows="3"></textarea>
@@ -564,7 +565,7 @@ function watch(id,isShort){
   comments()}
 
 function routeTo(path,replace){if(!path)path='/';if(path.charAt(0)!=='/')path='/'+path;if(replace)history.replaceState({},'',path);else if(location.pathname+location.search!==path)history.pushState({},'',path);renderRoute()}
-function shortFeed(){app.classList.remove('short-view');app.innerHTML='<h1>Shorts</h1>'+grid(vids,'No videos yet')}
+function shortFeed(){app.classList.remove('short-view');app.innerHTML='<h1>Shorts</h1>'+grid(vids.filter(function(v){return v.content_type==='short'}),'No Shorts yet')}
 function subscriptionsPage(){app.classList.remove('short-view');var s=subs(),names=Object.keys(s).filter(function(n){return s[n]});var list=vids.filter(function(v){return names.indexOf(v.channel)>-1});app.innerHTML='<h1>Subscriptions</h1>'+grid(list,'No videos from your subscriptions yet')}
 function youPage(){app.classList.remove('short-view');var own=vids.filter(function(v){return ses&&v.user_id===ses.user.id});app.innerHTML='<h1>You</h1><div class="row"><a class="pill" href="/feed/subscriptions">Subscriptions</a><a class="pill" href="/studio">Creator Studio</a></div><h2>Your uploads</h2>'+grid(own,'You have not uploaded any videos yet.')}
 function renderRoute(){
@@ -612,7 +613,7 @@ function studioPage(section){
   var tab=new URLSearchParams(location.search).get('tab')||'videos';
   var isContent=section==='content';
   var own=vids.filter(function(v){return v.user_id===ses.user.id});
-  var rows=tab==='videos'?own:[];
+  var rows=tab==='videos'?own.filter(function(v){return (v.content_type||'video')==='video'}):tab==='shorts'?own.filter(function(v){return v.content_type==='short'}):[];
   document.body.classList.add('studio-mode');
   try{document.body.classList.toggle('studio-dark',localStorage.getItem('gt-studio-theme')==='dark')}catch(e){document.body.classList.remove('studio-dark')}
   app.classList.remove('short-view');
@@ -765,7 +766,8 @@ $('#editSave').onclick=async function(){
 }
 
 var dlg=$('#dlg');
-$('#up').onclick=function(){if(!ses||!mych)return openAcct(ses?'Create a channel before uploading.':'Log in to upload videos.');$('#st').textContent='';$('#pb').style.width=0;dlg.showModal()};
+$('#up').onclick=function(){if(!ses||!mych)return openAcct(ses?'Create a channel before uploading.':'Log in to upload videos.');$('#uploadType').value='video';$('#uploadHeading').textContent='Upload video';$('#st').textContent='';$('#pb').style.width=0;dlg.showModal()};
+$('#uploadType').onchange=function(){var isShort=this.value==='short';$('#uploadHeading').textContent=isShort?'Upload Short':'Upload video';$('#go').textContent=isShort?'Upload Short':'Upload'};
 $('#cx').onclick=function(){dlg.close()};
 $('#go').onclick=async function(){
   var f=$('#f').files[0];if(!f){$('#st').textContent='Choose a video file first.';return}
@@ -780,8 +782,8 @@ $('#go').onclick=async function(){
     if(p.thumb){tp=ses.user.id+'/t/'+stamp+'.jpg';await put(tp,p.thumb)}
     $('#st').textContent='Saving…';
     await api('/rest/v1/videos',{method:'POST',body:JSON.stringify({title:$('#ti').value.trim()||f.name.replace(/\.[^.]+$/,''),
-      description:$('#de').value,channel:mych.name,channel_id:mych.id,user_id:ses.user.id,video_path:vp,thumb_path:tp,duration:p.dur||0})});
-    $('#f').value='';$('#ti').value='';$('#de').value='';$('#thumbFile').value='';$('#pb').style.width='100%';$('#st').textContent='Upload complete!';dlg.close();load();
+      description:$('#de').value,channel:mych.name,channel_id:mych.id,user_id:ses.user.id,video_path:vp,thumb_path:tp,duration:p.dur||0,content_type:$('#uploadType').value})});
+    $('#f').value='';$('#ti').value='';$('#de').value='';$('#thumbFile').value='';$('#uploadType').value='video';$('#uploadHeading').textContent='Upload video';$('#go').textContent='Upload';$('#pb').style.width='100%';$('#st').textContent='Upload complete!';dlg.close();load();
   }catch(e){$('#st').textContent='Upload failed: '+String(e.message).slice(0,160)}
   btn.disabled=false};
 
