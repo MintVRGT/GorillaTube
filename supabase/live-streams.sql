@@ -25,3 +25,7 @@ create index if not exists live_streams_user_created_idx
 
 alter table public.live_streams enable row level security;
 revoke all on public.live_streams from anon, authenticated;
+
+-- Prevent simultaneous active stream setups for the same channel owner.
+create unique index if not exists live_streams_one_active_per_user_idx
+  on public.live_streams(user_id) where status in ('waiting','live');
