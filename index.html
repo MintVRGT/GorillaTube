@@ -327,7 +327,7 @@ function watch(id,isShort){
   $('#ci').addEventListener('input',function(){$('#commentStatus').textContent='';$('#commentStatus').className=''});
   comments()}
 
-function routeTo(path,replace){if(!path)path='/';if(path.charAt(0)!=='/')path='/'+path;if(replace)history.replaceState({},'',path);else if(location.pathname!==path)history.pushState({},'',path);renderRoute()}
+function routeTo(path,replace){if(!path)path='/';if(path.charAt(0)!=='/')path='/'+path;if(replace)history.replaceState({},'',path);else if(location.pathname+location.search!==path)history.pushState({},'',path);renderRoute()}
 function shortFeed(){app.classList.remove('short-view');app.innerHTML='<h1>Shorts</h1>'+grid(vids,'No videos yet')}
 function subscriptionsPage(){app.classList.remove('short-view');var s=subs(),names=Object.keys(s).filter(function(n){return s[n]});var list=vids.filter(function(v){return names.indexOf(v.channel)>-1});app.innerHTML='<h1>Subscriptions</h1>'+grid(list,'No videos from your subscriptions yet')}
 function youPage(){app.classList.remove('short-view');var own=vids.filter(function(v){return ses&&v.user_id===ses.user.id});app.innerHTML='<h1>You</h1><div class="row"><a class="pill" href="/feed/subscriptions">Subscriptions</a><a class="pill" href="/studio">Creator Studio</a></div><h2>Your uploads</h2>'+grid(own,'You have not uploaded any videos yet.')}
