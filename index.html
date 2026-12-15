@@ -439,6 +439,10 @@ dialog,dialog * {
 .site-footer{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;padding:22px 16px 34px;margin-top:28px;border-top:1px solid var(--bd);color:var(--tx2);font-size:13px}
 .site-footer a{display:inline-block;background:#ffd400;color:#053f02!important;text-decoration:none;font-weight:700;padding:9px 15px;border-radius:18px}
 .site-footer a:hover{filter:brightness(1.08)}
+
+.disclaimer-action{display:inline-flex;align-items:center;justify-content:center;padding:9px 13px;border-radius:20px;background:#ffd400;color:#053f02!important;text-decoration:none;font-family:'Utopium',Arial,sans-serif;font-weight:700;white-space:nowrap}
+.disclaimer-action:hover{filter:brightness(1.08)}
+@media(max-width:560px){.header-actions{gap:6px}.disclaimer-action{padding:8px 10px;font-size:12px}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 </head>
@@ -446,7 +450,7 @@ dialog,dialog * {
 <header class="yt-header">
   <div class="header-left"><button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button><div class="logo" id="home"><i></i><span>GorillaTube</span></div></div>
   <form class="search" id="sf"><input id="q" placeholder="Search" autocomplete="off" aria-label="Search"><button aria-label="Search"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></button></form>
-  <div class="header-actions"><button class="create-action" id="up"><span>＋</span> Create</button><button class="profile-action" id="acct" aria-label="Account">Log in</button></div>
+  <div class="header-actions"><a class="disclaimer-action" href="/disclaimer" data-route="/disclaimer">Disclaimer</a><button class="create-action" id="up"><span>＋</span> Create</button><button class="profile-action" id="acct" aria-label="Account">Log in</button></div>
 </header>
 <aside class="main-sidebar" id="mainSidebar"><nav class="side-nav">
   <a href="/" data-route="/"><span>⌂</span>Home</a><a href="/shorts" data-route="/shorts"><span>▣</span>Shorts</a><a href="/feed/subscriptions" data-route="/feed/subscriptions"><span>▤</span>Subscriptions</a>
