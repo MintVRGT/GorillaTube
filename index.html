@@ -450,7 +450,7 @@ dialog,dialog * {
   <div class="side-divider"></div><h3>Explore</h3><a href="/live" data-route="/live"><span>●</span>Live</a>
 </nav></aside>
 <nav class="mobile-bottom-nav"><a href="/" data-route="/"><span>⌂</span>Home</a><a href="/shorts" data-route="/shorts"><span>▣</span>Shorts</a><a href="/feed/subscriptions" data-route="/feed/subscriptions"><span>▤</span>Subscriptions</a><a href="/feed/you" data-route="/feed/you"><span>◉</span>You</a></nav>
-<nav class="site-nav"><a href="/" data-route="/">Home</a><a href="/live" data-route="/live">Live</a><a href="/feed/subscriptions" data-route="/feed/subscriptions">Subscriptions</a><a href="/shorts" data-route="/shorts">Shorts</a><a href="/feed/you" data-route="/feed/you">You</a></nav>
+<nav class="site-nav"><a href="/" data-route="/">Home</a><a href="/live" data-route="/live">Live</a><a href="/feed/subscriptions" data-route="/feed/subscriptions">Subscriptions</a><a href="/shorts" data-route="/shorts">Shorts</a><a href="/feed/you" data-route="/feed/you">You</a><a href="/disclaimer" data-route="/disclaimer">Disclaimer</a></nav>
 <main id="app"></main>
 
 <dialog id="adlg">
@@ -700,13 +700,17 @@ function shortFeed(){
 }
 function subscriptionsPage(){app.classList.remove('short-view');var s=subs(),names=Object.keys(s).filter(function(n){return s[n]});var list=vids.filter(function(v){return names.indexOf(v.channel)>-1});app.innerHTML='<h1>Subscriptions</h1>'+grid(list,'No videos from your subscriptions yet')}
 function youPage(){app.classList.remove('short-view');var own=vids.filter(function(v){return ses&&v.user_id===ses.user.id});app.innerHTML='<h1>You</h1><div class="row"><a class="pill" href="/feed/subscriptions">Subscriptions</a><a class="pill" href="/studio">Creator Studio</a></div><h2>Your uploads</h2>'+grid(own,'You have not uploaded any videos yet.')}
+function disclaimerPage(){
+ app.classList.remove('short-view');
+ app.innerHTML='<section class="live-panel" style="max-width:820px;margin:24px auto"><h1>Disclaimer</h1><p><strong>GorillaTube is an independent, fan-made project.</strong></p><p>GorillaTube is not an official Gorilla Tag product, service, website, or project. It is not affiliated with, endorsed by, sponsored by, or operated by Another Axiom, LLC.</p><p>Gorilla Tag and related names, logos, and assets belong to their respective owners. Any references to Gorilla Tag are for identification and community purposes only.</p><p>GorillaTube is independently developed and maintained. For official Gorilla Tag information, please refer to Another Axiom\'s official channels.</p></section>';
+}
 function renderRoute(){
  var p=decodeURI(location.pathname||'/').replace(/\/$/,'')||'/';
  if(activeLiveRoom&&!/^\/live\/[^/]+$/.test(p)){activeLiveRoom.disconnect();activeLiveRoom=null}
  document.body.classList.toggle('studio-mode',p==='/studio'||p.indexOf('/studio/')===0);
  document.querySelectorAll('[data-route]').forEach(function(a){a.classList.toggle('active',a.getAttribute('data-route')===p)});
  app.classList.remove('short-view');
- if(p==='/'){home();return}if(p==='/live'){liveDirectory();return}var liveMatch=p.match(/^\/live\/([^/]+)$/);if(liveMatch){liveWatch(decodeURIComponent(liveMatch[1]));return}if(p==='/shorts'){shortFeed();return}
+ if(p==='/'){home();return}if(p==='/disclaimer'){disclaimerPage();return}if(p==='/live'){liveDirectory();return}var liveMatch=p.match(/^\/live\/([^/]+)$/);if(liveMatch){liveWatch(decodeURIComponent(liveMatch[1]));return}if(p==='/shorts'){shortFeed();return}
  if(p==='/feed/subscriptions'){subscriptionsPage();return}if(p==='/feed/you'){youPage();return}
  if(p==='/studio'||p.indexOf('/studio/')===0){
   document.body.classList.add('studio-mode');
