@@ -442,14 +442,15 @@ button:disabled,.pill:disabled{background:#b89b00!important;color:#34402b!import
 button:focus-visible,.pill:focus-visible{outline:2px solid #fff!important;outline-offset:2px}
 .mobile-bottom-nav a{color:#f3ffe9}
 
-/* Restore Gorilla Tag's Utopium font throughout GorillaTube. */
-html,body,body *,body *::before,body *::after,
-input,textarea,select,button,
-.yt-header,.yt-header *,#app,#app *,
-.studio-shell,.studio-shell *,
-dialog,dialog * {
-  font-family:'Utopium',Arial,sans-serif !important;
-}
+/* Keep Utopium as the brand accent, not the entire interface font. */
+html,body,body *{font-family:Roboto,Arial,sans-serif}
+.yt-header .logo,#app .t,#app h1,#app h2,.studio-title,.studio-brand,
+dialog h2,dialog h3{font-family:'Utopium',Arial,sans-serif!important}
+.yt-header .logo{text-transform:none;letter-spacing:0}
+#app h1,#app h2,#app h3{text-transform:none;letter-spacing:0}
+#app .t{text-transform:none;letter-spacing:0}
+button,input,textarea,select{font-family:Roboto,Arial,sans-serif}
+
 
 .site-footer{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;padding:22px 16px 34px;margin-top:28px;border-top:1px solid var(--bd);color:var(--tx2);font-size:13px}
 .site-footer a{display:inline-block;background:#ffd400;color:#053f02!important;text-decoration:none;font-weight:700;padding:9px 15px;border-radius:18px}
@@ -458,6 +459,34 @@ dialog,dialog * {
 .disclaimer-action{display:inline-flex;align-items:center;justify-content:center;padding:9px 13px;border-radius:20px;background:#ffd400;color:#053f02!important;text-decoration:none;font-family:'Utopium',Arial,sans-serif;font-weight:700;white-space:nowrap}
 .disclaimer-action:hover{filter:brightness(1.08)}
 @media(max-width:560px){.header-actions{gap:6px}.disclaimer-action{padding:8px 10px;font-size:12px}}
+
+/* More restrained, hand-built interface styling. */
+:root{--yt-bg:#053f02;--yt-panel:#084b05;--yt-line:#236d1b}
+html,body{font-family:Roboto,Arial,sans-serif!important}
+.yt-header{box-shadow:none;border-bottom:1px solid #1d6415}
+.yt-header .logo{font-family:'Utopium',Arial,sans-serif!important;font-size:18px;letter-spacing:0}
+#app .grid{gap:27px 13px}
+#app .card{border:0;background:transparent}
+#app .th{border-radius:5px!important;box-shadow:none}
+#app .card:hover .th{border-radius:5px!important}
+#app .meta{margin-top:9px;gap:10px}
+#app .t{font-family:'Utopium',Arial,sans-serif!important;font-size:14px;line-height:1.35;font-weight:400;text-transform:none}
+#app .s{font-size:12px;line-height:1.45}
+#app h1,#app h2,#app h3{font-family:'Utopium',Arial,sans-serif!important;text-transform:none;letter-spacing:0}
+#app .desc{border-radius:5px;padding:12px;background:#084b05}
+#app .pill{border-radius:5px;padding:8px 12px;text-transform:none;letter-spacing:0}
+button{border-radius:5px}
+.create-action,.profile-action{border-radius:5px}
+.disclaimer-action{border-radius:4px;font-family:Roboto,Arial,sans-serif!important;font-weight:600;text-transform:none}
+.search input{border-radius:4px 0 0 4px!important}
+.search button{border-radius:0 4px 4px 0!important}
+.mobile-bottom-nav{border-radius:0}
+.site-footer a{border-radius:4px}
+.main-sidebar .side-nav a{border-radius:5px}
+#app .watch .player{border-radius:4px}
+#app .side .th{border-radius:4px!important}
+#app .banner{border-radius:0}
+.empty{font-family:Roboto,Arial,sans-serif!important}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 </head>
