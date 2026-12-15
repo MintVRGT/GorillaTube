@@ -435,6 +435,10 @@ input,textarea,select,button,
 dialog,dialog * {
   font-family:'Utopium',Arial,sans-serif !important;
 }
+
+.site-footer{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;padding:22px 16px 34px;margin-top:28px;border-top:1px solid var(--bd);color:var(--tx2);font-size:13px}
+.site-footer a{display:inline-block;background:#ffd400;color:#053f02!important;text-decoration:none;font-weight:700;padding:9px 15px;border-radius:18px}
+.site-footer a:hover{filter:brightness(1.08)}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 </head>
@@ -447,11 +451,11 @@ dialog,dialog * {
 <aside class="main-sidebar" id="mainSidebar"><nav class="side-nav">
   <a href="/" data-route="/"><span>⌂</span>Home</a><a href="/shorts" data-route="/shorts"><span>▣</span>Shorts</a><a href="/feed/subscriptions" data-route="/feed/subscriptions"><span>▤</span>Subscriptions</a>
   <div class="side-divider"></div><h3>You</h3><a href="/feed/you" data-route="/feed/you"><span>◉</span>Your channel</a><a href="/feed/you" data-route="/feed/you"><span>◷</span>History</a><a href="/studio/content" data-route="/studio/content"><span>▧</span>Your videos</a>
-  <div class="side-divider"></div><h3>Explore</h3><a href="/live" data-route="/live"><span>●</span>Live</a>
+  <div class="side-divider"></div><h3>Explore</h3><a href="/live" data-route="/live"><span>●</span>Live</a><a href="/disclaimer" data-route="/disclaimer"><span>ⓘ</span>Disclaimer</a>
 </nav></aside>
 <nav class="mobile-bottom-nav"><a href="/" data-route="/"><span>⌂</span>Home</a><a href="/shorts" data-route="/shorts"><span>▣</span>Shorts</a><a href="/feed/subscriptions" data-route="/feed/subscriptions"><span>▤</span>Subscriptions</a><a href="/feed/you" data-route="/feed/you"><span>◉</span>You</a></nav>
 <nav class="site-nav"><a href="/" data-route="/">Home</a><a href="/live" data-route="/live">Live</a><a href="/feed/subscriptions" data-route="/feed/subscriptions">Subscriptions</a><a href="/shorts" data-route="/shorts">Shorts</a><a href="/feed/you" data-route="/feed/you">You</a><a href="/disclaimer" data-route="/disclaimer">Disclaimer</a></nav>
-<main id="app"></main>
+<main id="app"></main>\n<footer class="site-footer"><a href="/disclaimer" data-route="/disclaimer">Disclaimer</a><span>GorillaTube · Independent fan project</span></footer>
 
 <dialog id="adlg">
   <div id="abody"></div>
