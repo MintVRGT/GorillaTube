@@ -302,6 +302,7 @@ body.studio-mode .bar b{background:#ffd400}
 </dialog>
 
 
+<script src="https://cdn.jsdelivr.net/npm/livekit-client/dist/livekit-client.umd.min.js"></script>
 <script>
 (function(){
 var SB='https://fyfnqxvozqljwqinfcpi.supabase.co';
@@ -629,7 +630,7 @@ function liveWatch(id){
     $('#liveWatchTitle').textContent=stream.title;$('#liveWatchMeta').textContent=stream.channel_name+' · '+stream.category;$('#liveWatchDescription').textContent=stream.description||'';
     return liveApi('token',{id:id});
   }).then(async function(auth){
-    var LK=await import('https://esm.sh/livekit-client@2');
+    var LK=window.LivekitClient;if(!LK)throw new Error('The LiveKit player library could not be loaded.');
     var room=new LK.Room({adaptiveStream:true,dynacast:true});activeLiveRoom=room;
     room.on(LK.RoomEvent.TrackSubscribed,function(track){
       var el=track.attach();var stage=$('#liveWatchPlayer');if(!stage)return;
