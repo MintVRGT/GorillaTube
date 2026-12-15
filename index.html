@@ -323,6 +323,62 @@ body.studio-mode.studio-dark .studio-shell{background:#101010;color:#f1f1f1}
 body.studio-mode.studio-dark .studio-toolbar{color:#f1f1f1}
 body.studio-mode.studio-dark .studio-theme-toggle{border-color:#555;color:#f1f1f1}
 
+
+/* GorillaTube Creator Studio: green brand theme */
+body.studio-mode{background:#052f17;color:#f2ffef}
+body.studio-mode header{background:#063b1d;color:#f2ffef;border-bottom:1px solid #176b35}
+body.studio-mode .search input{background:#052f17;color:#f2ffef;border-color:#247c40}
+body.studio-mode .search button{background:#0b5528;color:#f2ffef;border-color:#247c40}
+body.studio-mode .logo i{background:#ffd400}
+body.studio-mode .logo i:after{border-left-color:#063b1d}
+.studio-shell{background:#073b1d;color:#f2ffef}
+.studio-sidebar{background:#052f17;border-right:1px solid #176b35}
+.studio-channel{border-bottom-color:#176b35}
+.studio-channel small,.studio-description,.studio-video-sub,.studio-muted{color:#a8d8b0}
+.studio-nav a{color:#eaffeb}.studio-nav a:hover{background:#104f29}
+.studio-nav a.active{background:#176b35;color:#fff;font-weight:700}
+.studio-nav-bottom{border-top-color:#176b35}
+.studio-content{background:#073b1d;color:#f2ffef}
+.studio-title,.studio-toolbar,.studio-brand{color:#f2ffef}
+.studio-brand small{color:#ffd400;opacity:1}
+.studio-tagline{font:600 11px Roboto,Arial,sans-serif;letter-spacing:1.2px;color:#a8d8b0}
+.studio-create{background:#ffd400;color:#17320c}
+.studio-tabs{border-bottom-color:#176b35}.studio-tabs a{color:#a8d8b0}
+.studio-tabs a:hover,.studio-tabs a.active{color:#fff}.studio-tabs a.active{border-bottom-color:#ffd400}
+.studio-filter-row{border-bottom-color:#176b35}.studio-filter{color:#a8d8b0}
+.studio-filter input{color:#fff;border-bottom-color:#398c50}.studio-filter input::placeholder{color:#a8d8b0}
+.studio-filter input:focus{border-color:#ffd400}.studio-filter-row button{color:#eaffeb}
+.studio-filter-row button:hover{background:#104f29}
+.studio-table th{color:#a8d8b0;border-bottom-color:#176b35}
+.studio-table td{color:#eaffeb;border-bottom-color:#14552c}
+.studio-table tr:hover td{background:#0b4823}
+.studio-video-title{color:#fff}.studio-empty{color:#a8d8b0}.studio-empty strong{color:#fff}
+.studio-placeholder{background:#0a4823;border-color:#176b35;color:#b9dfbf}
+.studio-placeholder h2{color:#fff}
+body.studio-mode dialog{background:#073b1d;color:#f2ffef;border:1px solid #247c40}
+body.studio-mode dialog label{color:#a8d8b0}
+body.studio-mode dialog input,body.studio-mode dialog textarea,body.studio-mode dialog select{background:#052f17;color:#fff;border-color:#247c40}
+body.studio-mode .live-panel{background:#0a4823;color:#f2ffef;border-color:#176b35}
+body.studio-mode .live-panel label{color:#a8d8b0}
+body.studio-mode .live-panel input,body.studio-mode .live-panel textarea,body.studio-mode .live-panel select{background:#052f17;color:#fff;border-color:#247c40}
+body.studio-mode .live-note{color:#a8d8b0}
+body.studio-mode .live-stream-card{border-color:#247c40}
+body.studio-mode .live-copy-row button,body.studio-mode .live-actions button{background:#104f29;color:#fff;border-color:#247c40}
+@media(max-width:850px){.studio-sidebar{background:#052f17;border-bottom-color:#176b35}.studio-nav a.active{background:#176b35}}
+/* Vertical, scroll-snapping Shorts feed */
+.shorts-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 auto 10px;max-width:560px}
+.shorts-heading h1{margin:0}.shorts-heading span{color:var(--tx2);font-size:12px}
+.shorts-feed{height:calc(100dvh - 190px);min-height:420px;max-height:900px;overflow-y:auto;overscroll-behavior-y:contain;scroll-snap-type:y mandatory;scrollbar-width:thin;scrollbar-color:#ffd400 transparent;display:grid;justify-items:center;gap:14px;padding:2px 0 20px}
+.short-feed-item{position:relative;isolation:isolate;scroll-snap-align:start;scroll-snap-stop:always;width:min(100%,440px);height:calc(100dvh - 210px);min-height:400px;max-height:860px;overflow:hidden;border-radius:16px;background:#06170b}
+.short-feed-video{position:absolute;inset:0;width:100%;height:100%;max-height:none;aspect-ratio:auto;object-fit:contain;background:#000;border-radius:0}
+.short-feed-shade{position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#000c);pointer-events:none}
+.short-feed-info{position:absolute;left:16px;right:16px;bottom:68px;display:grid;gap:5px;color:#fff;text-shadow:0 1px 3px #000}
+.short-feed-info strong{font-size:15px}.short-feed-info span{font-size:12px;color:#eee}
+.short-feed-actions{position:absolute;right:12px;bottom:12px;display:flex;gap:8px}
+.short-feed-actions button{border:1px solid #ffffff66;border-radius:20px;background:#101010bb;color:#fff;padding:9px 12px;font-size:12px}
+.short-feed-actions button:hover{background:#176b35}
+@media(max-width:560px){.shorts-heading{padding:0 4px}.shorts-feed{height:calc(100dvh - 170px);min-height:360px;gap:10px}.short-feed-item{width:min(100%,440px);height:calc(100dvh - 180px);min-height:340px;border-radius:12px}}
+
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 </head>
@@ -565,7 +621,22 @@ function watch(id,isShort){
   comments()}
 
 function routeTo(path,replace){if(!path)path='/';if(path.charAt(0)!=='/')path='/'+path;if(replace)history.replaceState({},'',path);else if(location.pathname+location.search!==path)history.pushState({},'',path);renderRoute()}
-function shortFeed(){app.classList.remove('short-view');app.innerHTML='<h1>Shorts</h1>'+grid(vids.filter(function(v){return v.content_type==='short'}),'No Shorts yet')}
+function shortFeed(){
+  app.classList.remove('short-view');
+  var shorts=vids.filter(function(v){return v.content_type==='short'});
+  if(!shorts.length){app.innerHTML='<h1>Shorts</h1><div class="empty"><h2>No Shorts yet</h2></div>';return}
+  app.innerHTML='<div class="shorts-heading"><h1>Shorts</h1><span>Scroll to watch more</span></div><div class="shorts-feed" id="shortsFeed">'+shorts.map(function(v,i){
+    return '<article class="short-feed-item"><video class="short-feed-video" src="'+esc(pub(v.video_path))+'" poster="'+esc(v.thumb_path?pub(v.thumb_path):'')+'" playsinline loop muted preload="'+(i===0?'auto':'metadata')+'"></video><div class="short-feed-shade"></div><div class="short-feed-info"><strong>'+esc(v.title||'Untitled Short')+'</strong><span>'+esc(v.channel||'')+' · '+num(v.views)+' views</span></div><div class="short-feed-actions"><button type="button" data-short-sound="'+esc(v.id)+'">Unmute</button><button type="button" data-short-open="'+esc(v.id)+'">Open Short ↗</button></div></article>';
+  }).join('')+'</div>';
+  var feed=$('#shortsFeed'),items=feed.querySelectorAll('.short-feed-item');
+  function playVisible(item){var video=item.querySelector('video');if(video){var p=video.play();if(p&&p.catch)p.catch(function(){})}}
+  if('IntersectionObserver' in window){
+    var observer=new IntersectionObserver(function(entries){entries.forEach(function(entry){var video=entry.target.querySelector('video');if(!video)return;if(entry.isIntersecting&&entry.intersectionRatio>=0.6)playVisible(entry.target);else video.pause()})},{root:feed,threshold:[0,.6,1]});
+    items.forEach(function(item){observer.observe(item)});
+  }else if(items[0])playVisible(items[0]);
+  feed.querySelectorAll('[data-short-sound]').forEach(function(button){button.onclick=function(){var item=button.closest('.short-feed-item'),video=item.querySelector('video');video.muted=!video.muted;button.textContent=video.muted?'Unmute':'Mute';if(!video.paused)playVisible(item)}});
+  feed.querySelectorAll('[data-short-open]').forEach(function(button){button.onclick=function(){routeTo('/short/'+encodeURIComponent(button.getAttribute('data-short-open')))}});
+}
 function subscriptionsPage(){app.classList.remove('short-view');var s=subs(),names=Object.keys(s).filter(function(n){return s[n]});var list=vids.filter(function(v){return names.indexOf(v.channel)>-1});app.innerHTML='<h1>Subscriptions</h1>'+grid(list,'No videos from your subscriptions yet')}
 function youPage(){app.classList.remove('short-view');var own=vids.filter(function(v){return ses&&v.user_id===ses.user.id});app.innerHTML='<h1>You</h1><div class="row"><a class="pill" href="/feed/subscriptions">Subscriptions</a><a class="pill" href="/studio">Creator Studio</a></div><h2>Your uploads</h2>'+grid(own,'You have not uploaded any videos yet.')}
 function renderRoute(){
@@ -615,7 +686,7 @@ function studioPage(section){
   var own=vids.filter(function(v){return v.user_id===ses.user.id});
   var rows=tab==='videos'?own.filter(function(v){return (v.content_type||'video')==='video'}):tab==='shorts'?own.filter(function(v){return v.content_type==='short'}):[];
   document.body.classList.add('studio-mode');
-  try{document.body.classList.toggle('studio-dark',localStorage.getItem('gt-studio-theme')==='dark')}catch(e){document.body.classList.remove('studio-dark')}
+  document.body.classList.remove('studio-dark')
   app.classList.remove('short-view');
   var content='';
   if(isContent){
@@ -634,9 +705,8 @@ function studioPage(section){
     var descriptions={analytics:'See how your channel and videos are performing.',community:'Manage comments and conversations on your channel.',subtitles:'Add and manage subtitles for your videos.',copyright:'Review copyright-related information for your content.',earn:'Explore monetization information for your channel.',customization:'Manage how your channel appears to viewers.',audio:'Browse audio for your videos.',settings:'Manage your channel settings.',feedback:'Send feedback about GorillaTube.'};
     content='<h1 class="studio-title">'+title+'</h1><div class="studio-placeholder"><h2>'+title+'</h2><p>'+esc(descriptions[section]||'Manage this area of your channel.')+'</p><p>This Studio section is ready for its own tools and data. The supplied reference only includes the Channel content page, so this page does not imitate an unseen YouTube screen.</p><button class="studio-create" id="studioViewContent">Back to content</button></div>';
   }
-  app.innerHTML='<div class="studio-shell"><aside class="studio-sidebar"><div class="studio-channel">'+av(mych.name)+'<div><strong>'+esc(mych.name)+'</strong><small>Your channel</small></div></div><nav class="studio-nav">'+nav(names)+'<div class="studio-nav-bottom">'+nav(bottom)+'</div></nav></aside><section class="studio-content"><div class="studio-toolbar"><span class="studio-brand">GORILLATUBE <small>STUDIO</small></span><button type="button" class="studio-theme-toggle" id="studioThemeToggle" aria-label="Switch Studio theme">'+(document.body.classList.contains('studio-dark')?'☀ Light mode':'◐ Dark mode')+'</button></div>'+content+'</section></div>';
-  var themeButton=$('#studioThemeToggle');if(themeButton)themeButton.onclick=function(){var dark=!document.body.classList.contains('studio-dark');document.body.classList.toggle('studio-dark',dark);try{localStorage.setItem('gt-studio-theme',dark?'dark':'light')}catch(e){}themeButton.textContent=dark?'☀ Light mode':'◐ Dark mode';themeButton.setAttribute('aria-label',dark?'Switch Studio to light mode':'Switch Studio to dark mode')};
-  var up=$('#studioUpload');if(up)up.onclick=function(){if(!dlg.open)$('#up').click()};
+  app.innerHTML='<div class="studio-shell"><aside class="studio-sidebar"><div class="studio-channel">'+av(mych.name)+'<div><strong>'+esc(mych.name)+'</strong><small>Your channel</small></div></div><nav class="studio-nav">'+nav(names)+'<div class="studio-nav-bottom">'+nav(bottom)+'</div></nav></aside><section class="studio-content"><div class="studio-toolbar"><span class="studio-brand">GORILLATUBE <small>STUDIO</small></span><span class="studio-tagline">CREATE · MANAGE · STREAM</span></div>'+content+'</section></div>';
+  var up=$('#studioUpload');if(up)up.onclick=function(){if(dlg.open)return;$('#uploadType').value='video';$('#uploadHeading').textContent='Upload video';$('#go').textContent='Upload';$('#st').textContent='';$('#pb').style.width=0;dlg.showModal()};
   var back=$('#studioViewContent');if(back)back.onclick=function(){routeTo('/studio/content')};
   if(section==='live')bindLiveStudio();
   var filter=$('#studioFilter');if(filter)filter.addEventListener('input',function(){var q=filter.value.toLowerCase();$('#studioRows').querySelectorAll('tr').forEach(function(tr){tr.hidden=q&&!tr.textContent.toLowerCase().includes(q)})});
@@ -766,7 +836,7 @@ $('#editSave').onclick=async function(){
 }
 
 var dlg=$('#dlg');
-$('#up').onclick=function(){if(!ses||!mych)return openAcct(ses?'Create a channel before uploading.':'Log in to upload videos.');$('#uploadType').value='video';$('#uploadHeading').textContent='Upload video';$('#st').textContent='';$('#pb').style.width=0;dlg.showModal()};
+$('#up').onclick=function(){routeTo('/studio/content')};
 $('#uploadType').onchange=function(){var isShort=this.value==='short';$('#uploadHeading').textContent=isShort?'Upload Short':'Upload video';$('#go').textContent=isShort?'Upload Short':'Upload'};
 $('#cx').onclick=function(){dlg.close()};
 $('#go').onclick=async function(){
