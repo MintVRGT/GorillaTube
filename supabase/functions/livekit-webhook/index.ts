@@ -28,9 +28,11 @@ Deno.serve(async (req) => {
         started_at: new Date().toISOString(),
       }).eq("room_name", roomName).eq("status", "waiting");
     } else if (event.event === "ingress_ended") {
+      // A dropped OBS connection should leave the stream setup reusable.
+      // The creator's explicit End stream action permanently marks it ended.
       await admin.from("live_streams").update({
-        status: "ended",
-        ended_at: new Date().toISOString(),
+        status: "waiting",
+        started_at: null,
       }).eq("room_name", roomName).in("status", ["waiting", "live"]);
     }
     return new Response("ok", { status: 200, headers: cors });
